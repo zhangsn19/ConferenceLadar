@@ -59,6 +59,20 @@ class ReplicationTests(unittest.TestCase):
             self.assertEqual([round(float(r['pct']),1) for r in csv.DictReader(f)],
                              [115.8,114.5,141.9])
 
+    def test_iclr_worked_equation(self):
+        # Recover the printed fit independently from the four pre-policy points.
+        d = self.data['ICLR']
+        years = range(2023, 2027)
+        b, a = statistics.linear_regression([y-2027 for y in years],
+                                           [math.log(d[y]) for y in years])
+        tau = math.log(d[2027]) - a
+        text = (OUT/'numbers.tex').read_text()
+        for label, val in [('LogBase',a), ('LogSlope',b), ('LogJump',tau)]:
+            self.assertIn(rf'\newcommand{{\{label}}}{{{val:.5f}}}',text)
+        self.assertAlmostEqual(math.exp(a+tau),d[2027],places=7)
+        self.assertEqual(round(100*math.expm1(tau),1),40.6)
+        self.assertEqual(round(100*(d[2027]/d[2026]-1),1),115.8)
+
     def test_frozen_estimates(self):
         with (OUT/'estimates.csv').open() as f:
             frozen = list(csv.DictReader(f))

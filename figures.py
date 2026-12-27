@@ -54,6 +54,10 @@ def render(data, fits, checks):
     for key, val in [('Growth',checks[0]['pct']), ('NetGrowth',checks[2]['pct']),
                      ('Step',pick('ICLR')['gap_pct']), ('Bend',pick('ICLR',4,'quadratic')['gap_pct'])]:
         lines.append(rf'\newcommand{{\{key}}}{{{val:.1f}\%}}')
+    focal = pick('ICLR')
+    for key, field, digits in [('LogBase','alpha',5), ('LogSlope','slope',5),
+                               ('LogJump','tau',5), ('JumpNumber','gap_pct',1)]:
+        lines.append(rf'\newcommand{{\{key}}}{{{focal[field]:.{digits}f}}}')
     (OUT/'numbers.tex').write_text('\n'.join(lines)+'\n')
 
     dots = [r'\begin{tikzpicture}[x=0.095cm,y=.45cm,font=\sffamily\footnotesize]']
