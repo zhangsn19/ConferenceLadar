@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times,microtype,booktabs,tikz,fancyhdr}
+\definecolor{tealblue}{HTML}{006C75}
+\definecolor{rust}{HTML}{BD5224}
+\usepackage[colorlinks,urlcolor=tealblue,linkcolor=tealblue]{hyperref}
+\hypersetup{pdftitle={Submission growth at AI conferences under author quotas}}
+\input{results/numbers}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries Research Article \quad\textcolor{tealblue}{Peer review}}
+\rhead{\small\sffamily Working paper \quad 27 December 2026}
+\lfoot{\small\sffamily ConferenceLadar \enspace / \enspace Research data and methods}
+\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\newcommand{\refn}[1]{\textsuperscript{#1}}
+\newcommand{\src}[3]{\par\noindent\hangindent=1.9em\makebox[1.9em][l]{#1.}\href{#2}{#3}}
+\linespread{1.09}
+\begin{document}
+{\fontsize{26}{28}\selectfont\bfseries Submission growth at AI conferences\\under author quotas\par}
+\vspace{3mm}
+{\large\bfseries
+Limits on the number of papers an author can submit have spread across artificial intelligence conferences. Whether these rules slow the growth of submissions remains unclear. Here we examine annual records around changes in submission policy. At the International Conference on Learning Representations (ICLR), publicly listed submissions rose from 19,814 to \Count{} in the first edition subject to a 20-paper quota. The count exceeded a constant-growth extrapolation by \Step{} and an accelerating-growth extrapolation by \Bend{}. At the Conference on Computer Vision and Pattern Recognition (CVPR), submissions fell within 2\% of the constant-growth projection in the first capped edition. These observations establish that rapid growth persisted under quotas. The short time series leave the number of submissions deterred by the rules unresolved.\par}
+
+\head{Growth before and after the quota}
+A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\refn{1} Their share of all papers cannot be inferred from that percentage.
+
+ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\refn{1,2} We examined public records for six editions, including withdrawals and desk rejections.\refn{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records (Fig.~1a).
+\par\smallskip\hrule\medskip
+{\centering\input{results/trends}\par
+}
+{\small\sffamily\textbf{Fig. 1 | Submission trajectories around policy changes.}
+\textbf{a}, ICLR. \textbf{b}, CVPR. Points denote conference editions on a common logarithmic scale in thousands of submissions. Vertical lines indicate the first affected edition. Fits use four previous editions. The \textcolor{tealblue}{log-linear} and \textcolor{rust}{log-quadratic} curves extend as dashed projections. The second CVPR observation after the change is held out of both projections. Counts are compared within each venue.\par}
+\newpage
+\head{The size of the discontinuity depends on prior acceleration}
+We estimated the change in log submissions at the first affected edition using regression discontinuity in time.\refn{4,5} With a single observation on the right, this estimate is exactly the forecast error from a regression on earlier editions. The log-linear fit projected \Forecast{} submissions for ICLR 2027. Its estimated jump was 0.341 log units, or \Step{} (model-based 95\% interval, 0.1 to 97.6\%). The estimate varied from 32.4 to 48.1\% across three windows (Table~1).
+
+Two checks reveal the sensitivity of that estimate. Moving the threshold back one edition produced a positive gap of 16.2\% in 2026, before the quota. Allowing the log growth rate to change linearly raised the 2027 baseline to \Curved{} and reduced the estimated gap to \Bend{} (95\% interval, $-0.6$ to $+39.8$\%). Fitting curvature leaves only one residual degree of freedom. Neither specification resolves whether the quota reduced submissions relative to an unobserved trajectory.
+
+\head{Contrasting trajectories across venues}
+CVPR introduced a 25-paper quota alongside reviewing obligations in 2025.\refn{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\refn{7--9} The first two observations lay 1.3\% below and 4.0\% above the original log-linear projection, respectively (Fig.~1b). A common-slope model using both post-policy observations estimated a shift of $-0.1$\% ($-16.5$ to $+19.5$\%). A model allowing separate slopes gave $-1.3$\%, with two points determining the entire right-hand line.
+
+At IJCAI, a fee of US\$100 applied in 2026 unless all authors submitted only that paper within the covered tracks.\refn{10} Submissions fell by 171, from 5,404 to 5,233. The preceding decline was larger at 247 papers.\refn{11} The joint meeting with ECAI and the existing downward trend complicate attribution. At two security conferences, changing the window reversed the sign of the estimated gap. We treat those editions as exploratory benchmarks because the first enforcement date is uncertain.\refn{12,13}
+
+\medskip
+{\sffamily\small\textbf{Table 1 | Observed submissions relative to projected counts (\%)}\par}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Venue & Edition & 3 prior & 4 prior & 5 prior & 95\% interval (4 prior)\\\midrule
+\input{results/table}
+\relax
+\end{tabular*}
+\end{center}
+{\small\sffamily Each row uses one post-policy edition. Positive values indicate counts above the fitted log-linear trend. OA denotes an alternative OpenAccept series for the same ICLR event. NDSS counts papers entering review in 2025 and 2026.\refn{14,15} Intervals assume independent Gaussian errors with constant variance and a correctly specified trend. The four-edition specification has two residual degrees of freedom.\par}
+\newpage
+\head{What the public record captures}
+The ICLR result depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
+
+The source also affects the estimated jump. The organizers reported 19,525 format-compliant submissions for ICLR 2026.\refn{16} Paper Copilot reported 19,814 public records and OpenAccept listed 18,949.\refn{3,11} Using OpenAccept throughout yields a gap of 47.5\% in 2027. The two compilations share underlying public records, so agreement in direction provides a check on definitions without independent replication.
+
+{\centering\input{results/placebos}\par}
+{\sffamily\small\textbf{Fig. 2 | Earlier forecast errors provide a benchmark for apparent jumps.}
+Filled dots show the first affected or candidate edition. Open circles show every earlier edition with four preceding observations. The horizontal axis gives percentage deviations from the log-linear projection. The event falls within the range of earlier deviations at all venues except ICLR, where only one earlier comparison is possible. Historical windows may contain other policy changes.\par}
+\head{Discussion}
+Annual totals answer a practical question for organizers. ICLR faced more than twice as many visible submissions in the first edition covered by the quota. The same observation is compatible with substantial deterrence if latent demand grew even faster. Policy adoption may itself respond to anticipated growth. In addition, the general cap and the reciprocal-review rule started together. The data cannot separate them.
+
+The two rules may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\refn{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
+
+A direct test would require anonymized author--paper links, registration order, eligibility at the deadline and a record of manuscripts submitted elsewhere. Applying the policy to earlier submission lists would quantify how many distinct manuscripts exceed a cap under fixed behaviour. A separate longitudinal analysis could then test whether previously exposed authors reduce submissions, change teams or move to other venues. The distinction is crucial for estimating system-wide demand.
+
+\head{Methods}
+\textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. We selected ICLR as the focal event, CVPR for two post-policy editions, IJCAI for a fee change and NDSS and IEEE S\&P as exploratory comparisons. Selection was retrospective. No pooled estimate was computed. Conference totals can include repeat submissions or distinct review stages. We did not sum them across venues. The policy inventory records documented rules even when adoption dates or subsequent outcomes are unavailable.
+\newpage
+\head{Estimation and reproducibility}
+For conference edition $t$ and first affected edition $c$, define $x=t-c$ and $D=1$ for $x\geq 0$ and zero otherwise. We fitted equal-weight ordinary least squares within each venue,
+\[
+\log N_t=\alpha+\beta x+\tau D+\varepsilon_t.
+\]
+The main window includes $x=-4,\ldots,0$. We report $100(\exp(\tau)-1)$ and exponentiate the endpoints of conventional two-sided Student intervals for $\tau$. The projection $\exp(\alpha)$ is on the geometric scale. We varied the number of earlier editions from three to five and added $x^2$ with four or five earlier editions. We repeated the linear fit at every earlier feasible cutoff using only pre-event observations. Overlapping windows make these diagnostics dependent.
+
+For CVPR we also include $x=1$ and fit models with and without $xD$. With only one post-policy observation, $xD$ would be identically zero. No observed edition lies between $x=-1$ and $0$. The sparse, discrete running variable prevents a credible local continuity test or robust estimation of serial correlation. Intervals describe sampling uncertainty under the chosen error model. They omit model selection, measurement error and simultaneous policy changes. We make no multiplicity-adjusted or causal claims.\par \textbf{Outcome construction.} We transcribed the Total column of the Paper Copilot legacy series and retained the same source for all editions. For the status check we subtracted the desk-rejection column and then the withdrawal column from the listed total. This calculation assumes disjoint status categories at the snapshot. Reclassification after decisions can change these counts. Missing years were never interpolated.
+
+\textbf{Data and code availability.} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates all estimates, the figure and the table offline. Live database reconstruction and author-level records are outside this release.
+
+\head{References}
+{\small\setlength{\parskip}{2pt}
+\src{1}{https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/}{ICLR Programme Chairs. Submission policies for ICLR 2027 (2026).}
+\src{2}{https://iclr.cc/Conferences/2027/AuthorGuidelines}{ICLR. Author guidelines for ICLR 2027.}
+\src{3}{https://legacy.papercopilot.com/statistics/ICLR-statistics/}{Paper Copilot. ICLR statistics, OpenReview totals and status counts (2022--2027).}
+\src{4}{https://www.nber.org/papers/w23602}{Hausman, C. \& Rapson, D. S. Regression discontinuity in time. NBER Working Paper 23602 (2017).}
+\src{5}{https://arxiv.org/abs/1606.04086}{Kolesár, M. \& Rothe, C. Inference in regression discontinuity designs with a discrete running variable.}
+\src{6}{https://cvpr.thecvf.com/Conferences/2025/CVPRChanges}{CVPR. Changes to submission and reviewing policies (2025).}
+\src{7}{https://cvpr.thecvf.com/Conferences/2024/News/Oral_Papers}{CVPR. Oral paper announcement and submission counts (2024).}
+\src{8}{https://cvpr.thecvf.com/Conferences/2025/News/Technical_Program}{CVPR. Technical programme announcement (2025).}
+\src{9}{https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program}{CVPR. Technical programme announcement (2026).}
+\src{10}{https://2026.ijcai.org/primary-paper-initiative/}{IJCAI--ECAI. Primary Paper Initiative (2026).}
+\src{11}{https://openaccept.org/}{OpenAccept. Historical conference statistics. Individual URLs are indexed in data/counts.csv.}
+\src{12}{https://www.ndss-symposium.org/ndss2026/submissions/call-for-papers/}{NDSS. Call for papers (2026).}
+\src{13}{https://sp2026.ieee-security.org/cfpapers.html}{IEEE Symposium on Security and Privacy. Call for papers (2026).}
+\src{14}{https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2025).}
+\src{15}{https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2026).}
+\src{16}{https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/}{ICLR. A retrospective on the ICLR 2026 review process (2026).}
+}
+\end{document}

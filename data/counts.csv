@@ -1,0 +1,166 @@
+venue,year,count,scope,source
+CVPR,2017,2620,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/cvpr/
+CVPR,2018,3303,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/cvpr/
+CVPR,2019,5165,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/cvpr/
+CVPR,2020,6656,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/cvpr/
+CVPR,2021,7015,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/cvpr/
+CVPR,2022,8162,会议统计，跨年筛选阶段可能变化,https://cvpr.thecvf.com/Conferences/2023/BlogPaperSubmissions
+CVPR,2023,9155,会议统计，跨年筛选阶段可能变化,https://cvpr.thecvf.com/Conferences/2023/BlogPaperSubmissions
+CVPR,2024,11532,会议统计，跨年筛选阶段可能变化,https://cvpr.thecvf.com/Conferences/2024/News/Oral_Papers
+CVPR,2025,13008,会议统计，跨年筛选阶段可能变化,https://cvpr.thecvf.com/Conferences/2025/News/Technical_Program
+CVPR,2026,16092,会议统计，跨年筛选阶段可能变化,https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program
+ICCV,2017,2143,汇编分母，2023 与官方收到数不同,https://openaccept.org/c/ai/iccv/
+ICCV,2019,4303,汇编分母，2023 与官方收到数不同,https://openaccept.org/c/ai/iccv/
+ICCV,2021,6236,汇编分母，2023 与官方收到数不同,https://openaccept.org/c/ai/iccv/
+ICCV,2023,8088,汇编分母，2023 与官方收到数不同,https://openaccept.org/c/ai/iccv/
+ICCV,2025,11239,汇编分母，2023 与官方收到数不同,https://openaccept.org/c/ai/iccv/
+ECCV,2018,2439,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/eccv/
+ECCV,2020,5150,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/eccv/
+ECCV,2022,5804,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/eccv/
+ECCV,2024,8585,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/eccv/
+ECCV,2026,10473,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/eccv/
+AAAI,2017,2590,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2018,3800,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2019,7095,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2020,7737,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2021,7911,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2022,9020,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2023,8777,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2024,9862,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2025,12957,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2026,23680,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+AAAI,2027,42024,汇编分母，非全部来稿,https://openaccept.org/c/ai/aaai/
+IJCAI,2017,2540,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2018,3470,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2019,4752,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2020,4717,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2021,4204,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2022,4537,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2023,4566,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2024,5651,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2025,5404,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+IJCAI,2026,5233,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/ijcai/
+ICML,2017,1676,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2018,2473,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2019,3424,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2020,4990,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2021,5513,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2022,5630,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2023,6538,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2024,9473,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2025,12107,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICML,2026,23918,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/ai/icml/
+ICLR,2017,507,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2018,981,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2019,1591,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2020,2594,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2021,2997,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2022,3391,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2023,4938,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2024,7304,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2025,11565,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2026,18949,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ICLR,2027,42762,汇编序列，2027 公开可见，非官方有效数,https://openaccept.org/c/ai/iclr/
+ACL,2017,751,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2018,1045,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2019,1740,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2020,2248,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2021,3350,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2022,3378,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2023,4864,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2024,4407,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2025,8360,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+ACL,2026,12148,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/acl/
+NAACL,2018,1089,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+NAACL,2019,1733,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+NAACL,2021,1797,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+NAACL,2022,2103,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+NAACL,2024,2434,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+NAACL,2025,3185,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/naacl/
+EMNLP,2017,1418,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2018,2231,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2019,2876,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2020,3359,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2021,3600,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2022,4190,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2023,4909,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2024,6105,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2025,8174,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+EMNLP,2026,17661,按会议统计，不是 ARR 周期，勿相加,https://openaccept.org/c/ai/emnlp/
+WWW,2017,966,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2018,1155,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2019,1247,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2020,1129,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2021,1736,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2022,1822,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2023,1783,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2024,2008,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2025,2062,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+WWW,2026,3370,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/new/www/
+NDSS,2017,423,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2018,331,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2019,521,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2020,506,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2021,573,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2022,513,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2023,574,2025–26 进入评审，2024 主席回顾，早年汇编,https://openaccept.org/c/sec/ndss/
+NDSS,2024,694,2025–26 进入评审，2024 主席回顾，早年汇编,https://www.ndss-symposium.org/ndss-2025/ndss25-insights-managing-higher-submissions-new-research-focus/
+NDSS,2025,1311,2025–26 进入评审，2024 主席回顾，早年汇编,https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf
+NDSS,2026,1481,2025–26 进入评审，2024 主席回顾，早年汇编,https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf
+CCS,2017,836,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2018,809,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2019,934,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2020,715,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2021,879,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2022,971,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2023,1222,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2024,1964,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+CCS,2025,2278,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ccs/
+KDD,2017,748,Research,https://openaccept.org/c/dm/kdd/
+KDD,2018,983,Research,https://openaccept.org/c/dm/kdd/
+KDD,2019,1179,Research,https://openaccept.org/c/dm/kdd/
+KDD,2020,1279,Research,https://openaccept.org/c/dm/kdd/
+KDD,2021,1541,Research,https://openaccept.org/c/dm/kdd/
+KDD,2022,1659,Research,https://openaccept.org/c/dm/kdd/
+KDD,2023,1416,Research,https://openaccept.org/c/dm/kdd/
+KDD,2024,2046,Research,https://openaccept.org/c/dm/kdd/
+KDD,2025,2955,Research,https://openaccept.org/c/dm/kdd/
+MM,2017,684,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2018,757,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2019,936,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2020,1698,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2021,1942,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2022,2472,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2023,3072,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2024,4385,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2025,5330,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+MM,2026,7103,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/gm/acm-mm/
+USENIX,2017,553,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2018,500,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2019,697,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2020,977,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2021,1294,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2022,1414,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2023,1444,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2024,2176,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+USENIX,2025,2385,会议统计，跨年筛选阶段可能变化,https://openaccept.org/zh-CN/c/sec/usenix-security/
+S&P,2017,419,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2018,533,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2019,651,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2020,841,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2021,952,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2022,1012,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2023,1147,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2024,1466,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2025,1740,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+S&P,2026,1995,会议统计，跨年筛选阶段可能变化,https://openaccept.org/c/sec/ieee-sandp/
+NeurIPS,2017,3240,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2018,4856,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2019,6743,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2020,9467,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2021,9122,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2022,10411,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2023,12343,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2024,15671,主轨,https://openaccept.org/c/ai/neurips/
+NeurIPS,2025,21575,主轨,https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/
+NeurIPS,2026,30709,主轨,https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/

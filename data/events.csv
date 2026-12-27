@@ -1,0 +1,7 @@
+venue,cutoff,role,exposure,source
+ICLR,2027,primary,20 per author and one without eligible team reviewer,https://iclr.cc/Conferences/2027/AuthorGuidelines
+CVPR,2025,comparison,25 per author and reviewing duties,https://cvpr.thecvf.com/Conferences/2025/CVPRChanges
+IJCAI,2026,comparison,USD 100 fee with primary-paper exemption,https://2026.ijcai.org/primary-paper-initiative/
+NDSS,2026,candidate,6 per cycle and 12 total,https://www.ndss-symposium.org/ndss2026/submissions/call-for-papers/
+S&P,2026,candidate,6 per cycle,https://sp2026.ieee-security.org/cfpapers.html
+ICLR_OA,2027,alternative,Same ICLR event with OpenAccept counts,https://openaccept.org/c/ai/iclr/
