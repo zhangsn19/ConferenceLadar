@@ -126,6 +126,8 @@ def main():
     render_panel(data)
     import fixed_effects
     fixed_effects.render(data)
+    import timing
+    timing.render(data)
     render(data, estimates, checks)
     print(len(annual), 'series-year rows including alternatives;', len(estimates), 'model fits')
     print(checks)

@@ -22,7 +22,7 @@
 \begin{document}
 \title[Conference submission policies]{Submission growth under author quotas at artificial intelligence conferences}
 \author{\fnm{ConferenceLadar} \sur{working paper}}
-\abstract{Seventeen of 18 conferences recorded more submissions in their latest observed edition than in the preceding one. We examine whether the first edition under a quota departed from growth at contemporaneous meetings. We fit separate regressions with conference and edition-year fixed effects and a relative linear trend. At ICLR, public submissions rose by \Growth{}, yet the ratio of ICLR to AAAI submissions was 3.7\% below its projected trend. AAAI was the only available comparison in 2027. At CVPR the relative gap was 16.5\% below trend across 13 comparison venues. Both estimates have wide intervals. The direction of the ICLR estimate changes with the trend specification. The evidence does not establish how many submissions the quotas deterred.}
+\abstract{Seventeen of 18 conferences recorded more submissions in their latest observed edition than in the preceding one. We examine whether the first edition under a quota departed from growth at contemporaneous meetings. We fit separate regressions with conference and edition-year fixed effects and a relative linear trend. At ICLR, public submissions rose by \Growth{}, yet the ratio of ICLR to AAAI submissions was 3.7\% below its projected trend. AAAI was the only available comparison in 2027. ICLR also entered the China Computer Federation (CCF) A tier in the same submission cycle, so the two changes cannot be separated. At CVPR the relative gap was 16.5\% below trend across 13 comparison venues. Both estimates have wide intervals. The direction of the ICLR estimate changes with the trend specification. The evidence does not establish how many submissions the quotas deterred.}
 \keywords{peer review, conference submissions, regression discontinuity in time}
 \maketitle
 
@@ -173,6 +173,13 @@ IJCAI introduced a conditional US\$100 fee in 2026.\cite{10} Its submission coun
 
 We treat the 2026 limits of six papers per cycle at NDSS and IEEE S\&P as candidate events because their first enforcement dates are uncertain.\cite{12,13} NDSS counts papers entering review.\cite{14,15} The S\&P interval excludes zero under the stated model. No other security meeting qualifies as a comparator in that window. The comparison may therefore capture differences between fields. We did not adjust for multiple testing.
 
+\section{Policy timing and competing explanations}
+The timetable of the CCF catalogue revision changes the interpretation of two estimates. The sixth catalogue listed IJCAI in tier A and omitted ICLR. The seventh placed IJCAI in B and ICLR in A. The draft appeared on 5 March 2026 and the final list on 31 March.\cite{six,draft,final} IJCAI closed full submissions on 19 January 2026, 45 days before the draft. The 2026 decline therefore preceded the public revision. The first subsequent main-track deadline is 11 January 2027, outside our observation period.\cite{ij26,ij27} We cannot rule out earlier anticipation.
+
+ICLR closed submissions on 25 September 2026 for its 2027 edition.\cite{2} The A listing and quota first apply to the same observed submission window. An indicator for ICLR after the listing is identical to $F_iD_t$ in equation~\eqref{eq:fe}. The coefficient captures a relative change coinciding with both events. A change in incentives among institutions using CCF could also divert manuscripts across venues.
+
+We aligned six software releases with full-paper deadlines in a subset of six venues (Appendix C). With a 30-day lead requirement, every tool indicator is identical across ICLR and AAAI within each edition. Year effects absorb those indicators. Requiring 90 days instead puts the two 2026 deadlines on opposite sides of the Codex cloud threshold. The resulting gap of $-30.1$\% rests on a single additional contrast. These data measure calendar availability, not adoption.
+
 \section{What the public record captures}
 The raw increase at ICLR depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
 
@@ -201,6 +208,13 @@ s_\tau&=s\sqrt{[(X^\top X)^{-1}]_{33}},\\
 \end{equation}
 We transform each limit by $100(e^z-1)$. These intervals assume independent Gaussian contrast errors with constant variance and a correctly specified trend. Five time points provide little evidence for these assumptions. Intervals are neither cluster-robust nor adjusted for policy selection or measurement error. With one post-policy year we cannot estimate a change in slope or distinguish a jump from an event-specific shock.
 
+\subsection{Deadline-based sensitivity}
+Let $d_{it}$ be the published full-paper deadline and $r_k$ the release date of tool $k$. For each lead time $L$ we extend equation~\eqref{eq:fe} by adding
+\begin{equation}\label{eq:tools}
+\sum_k\theta_k\,\mathbf{1}\{d_{it}-r_k\geq L\}.
+\end{equation}
+We fit each specification on the same complete deadline panel as its baseline. We remove redundant release columns before testing whether the focal jump adds rank. If it does not, we report no estimate. The leads are sensitivity choices, not estimates of the time required to write a paper. We use published dates without time-zone conversion.
+
 \section*{Data and code availability} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates estimates, figures and tables offline. Live database reconstruction and author-level records are outside this release.
 
 \setlength{\bibsep}{2pt}\begin{thebibliography}{99}
@@ -226,6 +240,11 @@ We transform each limit by $100(e^z-1)$. These intervals assume independent Gaus
 \bibitem{13}\href{https://sp2026.ieee-security.org/cfpapers.html}{IEEE Symposium on Security and Privacy. Call for papers (2026).}
 \bibitem{14}\href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2025).}
 \bibitem{15}\href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2026).}
+\bibitem{six}\href{https://www.ccf.org.cn/Academic_Evaluation/By_category/2023-03-08/787209.shtml}{CCF. Sixth conference and journal catalogue, p.~57 (2023).}
+\bibitem{draft}\href{https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml}{CCF. Seventh catalogue, consultation version, pp.~57--58 (5 March 2026).}
+\bibitem{final}\href{https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml}{CCF. Seventh catalogue, final version, pp.~57--58 (31 March 2026).}
+\bibitem{ij26}\href{https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/}{IJCAI--ECAI. Main track submission dates (2026).}
+\bibitem{ij27}\href{https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/}{IJCAI. Main track submission dates (2027).}
 \bibitem{16}\href{https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/}{ICLR. A retrospective on the ICLR 2026 review process (2026).}
 \end{thebibliography}
 
@@ -398,6 +417,45 @@ All columns retain conference and year effects. The short window uses three earl
 
 \medskip
 \textbf{Interpretation.} Directional instability is most pronounced at ICLR. With two conferences and one post-policy edition, the 2027 estimate depends entirely on AAAI and on how we project their relative growth. The other panels have more peers but still only one focal venue per event.
+
+\clearpage
+\section*{Appendix C | Ranking changes and tool releases}
+\noindent\textbf{Table C1. Calendar events used for exposure coding.} Select the date for the source. We distinguish the 2025 Codex tools from earlier models bearing the same name. A release can change access for some researchers before others.
+
+\medskip
+{\small\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule Date & Event\\\midrule
+\href{https://openai.com/index/chatgpt/}{2022-11-30} & ChatGPT public research preview \\
+\href{https://openai.com/index/gpt-4-research/}{2023-03-14} & GPT-4 launch \\
+\href{https://openai.com/index/introducing-o3-and-o4-mini/}{2025-04-16} & Codex CLI introduction \\
+\href{https://openai.com/index/introducing-codex/}{2025-05-16} & Codex cloud research preview \\
+\href{https://openai.com/index/codex-now-generally-available/}{2025-10-06} & Codex general availability \\
+\href{https://openai.com/index/introducing-the-codex-app/}{2026-02-02} & Codex desktop app launch \\
+\href{https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml}{2026-03-05} & CCF consultation. ICLR listed A and IJCAI listed B \\
+\href{https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml}{2026-03-31} & CCF final list. Both classifications retained \\
+\bottomrule
+\end{tabular*}}
+
+\medskip
+\textbf{Table C2. Relative discontinuities by minimum time from launch to deadline (\%).} Baseline and adjusted estimates in each row use the same observations. All retain conference and year fixed effects and the focal linear trend. A dash denotes exact collinearity.
+
+\medskip
+{\small\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Venue & Rows & Baseline & 0 days & 30 days & 90 days & 180 days\\\midrule
+ICLR & 10 & $-3.7$ & $-3.7$ & $-3.7$ & $-30.1$ & --- \\
+CVPR & 15 & $-16.2$ & $-13.2$ & $-14.8$ & $-17.3$ & $-16.2$ \\
+IJCAI & 20 & $-31.7$ & $-35.3$ & $-36.9$ & $-36.9$ & $-37.3$ \\
+\bottomrule
+\end{tabular*}}
+
+\medskip
+\noindent\textbf{Eligibility.} The auxiliary analysis focuses on AI and machine learning comparisons with a single full-paper deadline. ICLR uses AAAI. CVPR uses ICML and NeurIPS. IJCAI uses ICLR, ICML and NeurIPS. The latter two groups are smaller than in Table~2. No dates were imputed for multi-cycle security venues. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/deadlines.csv}{calendar} includes 33 observed venue--years and the future IJCAI 2027 deadline. That deadline is excluded from regressions.
+
+\medskip
+\noindent\textbf{Timing matters.} ChatGPT appeared 19 days after the CVPR 2023 deadline and 57 days before the ICML 2023 deadline. The 2025 NeurIPS deadline fell one calendar day before the cloud Codex announcement. In 2026 edition labels, the AAAI and ICLR deadlines were respectively 77 and 131 days after that launch. A 90-day lead thus adds a single independent indicator in their five-year comparison, leaving one residual degree of freedom in the contrast regression. With a 180-day lead the Codex app indicator exactly duplicates the ICLR event. No tool coefficient measures actual use.
+
+\medskip
+\noindent\textbf{What remains unresolved.} CCF exposure depends on whether the authors' institutions use the catalogue. The revision could affect paper destinations through prestige, promotion criteria or expectations. To separate such responses from quotas we would need institution-level exposure, pre-revision submission histories, actual tool use and linked transfers between venues. The fee and joint ECAI meeting remain concurrent changes at IJCAI in 2026.
 
 \clearpage
 \section*{Extended Data | Submission policies and source records}

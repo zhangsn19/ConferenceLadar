@@ -179,3 +179,47 @@ class FixedEffectsTests(unittest.TestCase):
                         self.assertEqual(a[k],v)
                     else:
                         self.assertAlmostEqual(float(a[k]),v,delta=1e-6)
+
+
+class CalendarTests(unittest.TestCase):
+    def test_rank_timing(self):
+        from timing import calendar
+        offsets = {(r['venue'],r['edition']):r for r in calendar(load())}
+        self.assertEqual(len(offsets),34)
+        self.assertEqual(offsets['IJCAI',2026]['ccf_draft'],-45)
+        self.assertEqual(offsets['IJCAI',2026]['ccf_final'],-71)
+        self.assertEqual(offsets['IJCAI',2027]['count'],'')
+        self.assertGreater(offsets['IJCAI',2027]['ccf_final'],0)
+        for event in ('ccf_draft','ccf_final'):
+            self.assertEqual([int(offsets['ICLR',i][event]>=0) for i in range(2023,2028)],
+                             [0,0,0,0,1])
+        self.assertEqual(offsets['ICLR',2026]['codex_cloud'],131)
+        self.assertEqual(offsets['AAAI',2026]['codex_cloud'],77)
+
+    def test_time_controls_and_rank(self):
+        from timing import calendar, design, RELEASES, SAMPLES
+        from fixed_effects import ols_twfe
+        data = load()
+        records = list(calendar(data))
+        for f,(c,peers) in SAMPLES.items():
+            baseline = design(records,f,peers,c,0,[])
+            self.assertAlmostEqual(baseline['tau'],ols_twfe(data,f,peers,c),places=10)
+            for lag in (0,30,90,180):
+                r = design(records,f,peers,c,lag,RELEASES)
+                self.assertEqual(r['n'],baseline['n'])
+                rev = design(records,f,peers,c,lag,RELEASES[::-1])
+                if (f,lag)==('ICLR',180):
+                    self.assertEqual((r['pct'],rev['pct']),('',''))
+                else:
+                    self.assertAlmostEqual(r['pct'],rev['pct'],places=7)
+        self.assertEqual(design(records,'ICLR',['AAAI'],2027,30,RELEASES)['independent'],'')
+        self.assertEqual(round(design(records,'ICLR',['AAAI'],2027,90,RELEASES)['pct'],1),-30.1)
+
+    def test_simultaneous_changes(self):
+        from timing import calendar, design
+        records=list(calendar(load()))
+        for event in ('ccf_draft','ccf_final'):
+            for row in records:
+                row['specific'] = row[event] if row['venue']=='ICLR' else -1
+            r=design(records,'ICLR',['AAAI'],2027,0,['specific'])
+            self.assertEqual(r['pct'],'')

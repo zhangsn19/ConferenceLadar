@@ -1,0 +1,16 @@
+venue,cutoff,peers,n,lag,specification,independent,redundant,tau,pct,residual_df
+ICLR,2027,AAAI,10,0,same_sample,,,-0.03799604,-3.72832435,2
+ICLR,2027,AAAI,10,0,tools,,chatgpt|gpt4|codex_cli|codex_cloud|codex_ga|codex_app,-0.03799604,-3.72832435,2
+ICLR,2027,AAAI,10,30,tools,,chatgpt|gpt4|codex_cli|codex_cloud|codex_ga|codex_app,-0.03799604,-3.72832435,2
+ICLR,2027,AAAI,10,90,tools,codex_cloud,chatgpt|gpt4|codex_cli|codex_ga|codex_app,-0.35804964,-30.09616275,1
+ICLR,2027,AAAI,10,180,tools,gpt4|codex_app,chatgpt|codex_cli|codex_cloud|codex_ga,,,1
+CVPR,2025,ICML|NeurIPS,15,0,same_sample,,,-0.17698612,-16.22085871,6
+CVPR,2025,ICML|NeurIPS,15,0,tools,chatgpt|gpt4|codex_cli,codex_cloud|codex_ga|codex_app,-0.141577,-13.20116628,3
+CVPR,2025,ICML|NeurIPS,15,30,tools,chatgpt|gpt4,codex_cli|codex_cloud|codex_ga|codex_app,-0.16016941,-14.80005609,4
+CVPR,2025,ICML|NeurIPS,15,90,tools,chatgpt,gpt4|codex_cli|codex_cloud|codex_ga|codex_app,-0.18975557,-17.28387049,5
+CVPR,2025,ICML|NeurIPS,15,180,tools,,chatgpt|gpt4|codex_cli|codex_cloud|codex_ga|codex_app,-0.17698612,-16.22085871,6
+IJCAI,2026,ICLR|ICML|NeurIPS,20,0,same_sample,,,-0.38171227,-31.73085428,10
+IJCAI,2026,ICLR|ICML|NeurIPS,20,0,tools,chatgpt|gpt4|codex_cli|codex_ga|codex_app,codex_cloud,-0.43591881,-35.33297741,5
+IJCAI,2026,ICLR|ICML|NeurIPS,20,30,tools,chatgpt|gpt4|codex_ga|codex_app,codex_cli|codex_cloud,-0.46116391,-36.94506868,6
+IJCAI,2026,ICLR|ICML|NeurIPS,20,90,tools,chatgpt|codex_ga|codex_app,gpt4|codex_cli|codex_cloud,-0.45986989,-36.86342113,7
+IJCAI,2026,ICLR|ICML|NeurIPS,20,180,tools,codex_cli|codex_ga,chatgpt|gpt4|codex_cloud|codex_app,-0.46611797,-37.25667396,8

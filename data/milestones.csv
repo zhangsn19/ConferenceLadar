@@ -1,0 +1,10 @@
+event,date,meaning,source
+chatgpt,2022-11-30,ChatGPT public research preview,https://openai.com/index/chatgpt/
+gpt4,2023-03-14,GPT-4 launch,https://openai.com/index/gpt-4-research/
+codex_cli,2025-04-16,Codex CLI introduction,https://openai.com/index/introducing-o3-and-o4-mini/
+codex_cloud,2025-05-16,Codex cloud research preview,https://openai.com/index/introducing-codex/
+codex_ga,2025-10-06,Codex general availability,https://openai.com/index/codex-now-generally-available/
+codex_app,2026-02-02,Codex desktop app launch,https://openai.com/index/introducing-the-codex-app/
+ccf_previous,2023-03-08,CCF sixth list p.57 IJCAI A and ICLR absent from catalogue,https://www.ccf.org.cn/Academic_Evaluation/By_category/2023-03-08/787209.shtml
+ccf_draft,2026-03-05,CCF seventh draft pp.57-58 ICLR A and IJCAI B,https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml
+ccf_final,2026-03-31,CCF seventh final pp.57-58 ICLR A and IJCAI B,https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml

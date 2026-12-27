@@ -1,0 +1,5 @@
+event,venue,cutoff,years,rank_post,policy_post,rank_design
+ccf_draft,ICLR,2027,2023|2024|2025|2026|2027,0|0|0|0|1,0|0|0|0|1,same_as_policy
+ccf_draft,IJCAI,2026,2022|2023|2024|2025|2026,0|0|0|0|0,0|0|0|0|1,all_zero
+ccf_final,ICLR,2027,2023|2024|2025|2026|2027,0|0|0|0|1,0|0|0|0|1,same_as_policy
+ccf_final,IJCAI,2026,2022|2023|2024|2025|2026,0|0|0|0|0,0|0|0|0|1,all_zero

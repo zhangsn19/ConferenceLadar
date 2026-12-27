@@ -8,7 +8,7 @@
 
 **Main result.** ICLR submissions grew 115.8% from 2026 to 2027. After conference and edition-year fixed effects and a focal linear trend, the estimated relative discontinuity is −3.7% (model-based 95% interval −59.1% to +126.7%). Only AAAI also has 2027 data. The estimate changes sign with the trend or source. These are descriptive comparisons, not identified causal effects.
 
-**Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Extended Data Table 1** links policies and statistics.
+**Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Appendix C** aligns technology releases and CCF classifications to submission deadlines. **Extended Data Table 1** links policies and statistics.
 
 ## Fixed-effects replication
 
@@ -17,6 +17,16 @@
 * The design contains venue and edition-year indicators, a focal-specific linear trend and a focal-by-post indicator. On each balanced panel the last coefficient equals the jump in the focal log count minus the mean jump across peers. We check the dummy-variable regression against the annual log-ratio fit to 1e-10. Model-based intervals use five annual contrasts and two residual degrees of freedom. They are not cluster robust. The no-relative-trend diagnostic reports point estimates only.
 * The main results use 13 peers for CVPR, eight each for the 2026 events and one for ICLR. Both ICLR series use AAAI alone. An unadjusted gap of +40.6% at ICLR and +46.1% at AAAI gives an adjusted ratio gap of −3.7% after subtracting log gaps. The interval and direction are sensitive to assumptions.
 * There are 67 adjusted estimates including diagnostic variants, 225 event-panel rows and 45 unadjusted fits including repeated peers and the alternative series. The original 114 single-venue specifications remain in [estimates.csv](results/estimates.csv). The unadjusted sensitivity regressions are fitted separately by venue and contain only an intercept, time and post indicator.
+
+## Competing events and deadlines
+
+[Six-venue deadline calendar](data/deadlines.csv) · [Release dates](data/milestones.csv) · [CCF PDF links, pages and hashes](data/ccf.csv) · [Timing estimates](results/timing.csv) · [CCF overlap](results/rank_overlap.csv)
+
+The CCF seventh catalogue lists ICLR as A and moves IJCAI from A to B. The draft (5 March 2026) and final list (31 March 2026) give the same event coding. Both were after the IJCAI 2026 deadline. The next IJCAI deadline has no observed count. The ICLR listing and quota generate identical indicators. No separate ranking coefficient is identified.
+
+**timing.py** computes signed calendar days from each release to each full-paper deadline. Positive means the deadline came later. The [offset matrix](results/deadline_offsets.csv) includes 33 observed venue-years plus one prospective deadline. Dates follow posted calendar dates without timezone normalization. The six selected release milestones are access proxies, not measurements of usage, diffusion or productivity. No comprehensive inventory of software releases is implied.
+
+For each of three events we refit the baseline on a restricted sample with documented dates and add indicators for releases at least 0, 30, 90 or 180 days before each submission deadline. These auxiliary fits do not replace the larger comparison panels. The same sample is used for each row of Table C2. The independent and redundant columns identify retained and dependent nuisance indicators in input order. Changing the order can change the selected basis. Tests verify that this does not change the fitted jump. A blank jump means exact collinearity. Residual degrees of freedom in timing.csv refer to the panel design, whereas the main intervals use the annual contrast. The diagnostic models provide no causal tool-effect estimates.
 
 ## Reproduce offline
 
