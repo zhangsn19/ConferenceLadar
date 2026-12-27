@@ -1,78 +1,223 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=21mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{times,microtype,booktabs,tikz,fancyhdr}
+\documentclass[pdflatex,iicol,sn-nature]{sn-jnl}
+\usepackage{graphicx,amsmath,booktabs,tikz}
 \definecolor{tealblue}{HTML}{006C75}
 \definecolor{rust}{HTML}{BD5224}
-\usepackage[colorlinks,urlcolor=tealblue,linkcolor=tealblue]{hyperref}
-\hypersetup{pdftitle={Submission growth at AI conferences under author quotas}}
-\input{results/numbers}
-\pagestyle{fancy}\fancyhf{}
-\lhead{\sffamily\small\bfseries Research Article \quad\textcolor{tealblue}{Peer review}}
-\rhead{\small\sffamily Working paper \quad 27 December 2026}
-\lfoot{\small\sffamily ConferenceLadar \enspace / \enspace Research data and methods}
-\rfoot{\sffamily\thepage}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
-\newcommand{\refn}[1]{\textsuperscript{#1}}
-\newcommand{\src}[3]{\par\noindent\hangindent=1.9em\makebox[1.9em][l]{#1.}\href{#2}{#3}}
-\linespread{1.09}
+\hypersetup{colorlinks=true,urlcolor=tealblue,citecolor=tealblue,linkcolor=black}
+\newcommand{\Count}{42,762}
+\newcommand{\Added}{22,948}
+\newcommand{\Forecast}{30,410}
+\newcommand{\Curved}{36,279}
+\newcommand{\Growth}{115.8\%}
+\newcommand{\NetGrowth}{141.9\%}
+\newcommand{\Step}{40.6\%}
+\newcommand{\Bend}{17.9\%}
 \begin{document}
-{\fontsize{26}{28}\selectfont\bfseries Submission growth at AI conferences\\under author quotas\par}
-\vspace{3mm}
-{\large\bfseries
-Limits on the number of papers an author can submit have spread across artificial intelligence conferences. Whether these rules slow the growth of submissions remains unclear. Here we examine annual records around changes in submission policy. At the International Conference on Learning Representations (ICLR), publicly listed submissions rose from 19,814 to \Count{} in the first edition subject to a 20-paper quota. The count exceeded a constant-growth extrapolation by \Step{} and an accelerating-growth extrapolation by \Bend{}. At the Conference on Computer Vision and Pattern Recognition (CVPR), submissions fell within 2\% of the constant-growth projection in the first capped edition. These observations establish that rapid growth persisted under quotas. The short time series leave the number of submissions deterred by the rules unresolved.\par}
+\title[Conference submission policies]{Submission growth under author quotas at artificial intelligence conferences}
+\author{\fnm{ConferenceLadar} \sur{working paper}}
+\abstract{Across 18 conferences in machine learning and related fields, 17 recorded more submissions in their most recent observed edition than in the preceding one. The largest proportional increases occurred at EMNLP and ICLR. We distinguish these changes from discontinuities around policy adoption. ICLR recorded \Count{} public submissions under its new author quotas, up \Growth{}. The count was \Step{} above a log-linear projection and \Bend{} above a projection allowing prior growth to accelerate. At CVPR the first capped edition was 1.3\% below its log-linear projection. With only one or two post-policy editions, these differences cannot identify the number of submissions deterred.}
+\keywords{peer review, conference submissions, regression discontinuity in time}
+\maketitle
 
-\head{Growth before and after the quota}
-A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\refn{1} Their share of all papers cannot be inferred from that percentage.
+Growth in submissions creates a practical problem for conference organizers. A quota can constrain prolific authors even as the number of submitting teams rises. The volume that chairs must handle and the number of papers that a policy deters are therefore distinct quantities. We examine both the observed trajectory and the assumptions needed to estimate a change in that trajectory.
 
-ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\refn{1,2} We examined public records for six editions, including withdrawals and desk rejections.\refn{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records (Fig.~1a).
-\par\smallskip\hrule\medskip
-{\centering\input{results/trends}\par
-}
-{\small\sffamily\textbf{Fig. 1 | Submission trajectories around policy changes.}
-\textbf{a}, ICLR. \textbf{b}, CVPR. Points denote conference editions on a common logarithmic scale in thousands of submissions. Vertical lines indicate the first affected edition. Fits use four previous editions. The \textcolor{tealblue}{log-linear} and \textcolor{rust}{log-quadratic} curves extend as dashed projections. The second CVPR observation after the change is held out of both projections. Counts are compared within each venue.\par}
-\newpage
-\head{The size of the discontinuity depends on prior acceleration}
-We estimated the change in log submissions at the first affected edition using regression discontinuity in time.\refn{4,5} With a single observation on the right, this estimate is exactly the forecast error from a regression on earlier editions. The log-linear fit projected \Forecast{} submissions for ICLR 2027. Its estimated jump was 0.341 log units, or \Step{} (model-based 95\% interval, 0.1 to 97.6\%). The estimate varied from 32.4 to 48.1\% across three windows (Table~1).
+\section{Submission growth across 18 conferences}
+\begin{table*}[t]
+\caption{Submission volumes by conference and edition.}\label{tab:all}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Conference & Earlier year & Earlier count & Latest year & Latest count & Change (\%) & Gap (\%)\\\midrule
+NeurIPS & 2025 & 21,575 & 2026 & 30,709 & $+42.3$ & $+16.0$ \\
+ICML & 2025 & 12,107 & 2026 & 23,918 & $+97.6$ & $+52.3$ \\
+ICLR & 2026 & 19,814 & 2027 & 42,762 & $+115.8$ & $+40.6$ \\
+AAAI & 2026 & 23,680 & 2027 & 42,024 & $+77.5$ & $+46.1$ \\
+IJCAI & 2025 & 5,404 & 2026 & 5,233 & $-3.2$ & $-13.2$ \\
+ACL & 2025 & 8,360 & 2026 & 12,148 & $+45.3$ & $+27.2$ \\
+EMNLP & 2025 & 8,174 & 2026 & 17,661 & $+116.1$ & $+79.0$ \\
+NAACL & 2024 & 2,434 & 2025 & 3,185 & $+30.9$ & $+24.2$ \\
+CVPR & 2025 & 13,008 & 2026 & 16,092 & $+23.7$ & $+4.1$ \\
+ICCV & 2023 & 8,088 & 2025 & 11,239 & $+39.0$ & $-18.5$ \\
+ECCV & 2024 & 8,585 & 2026 & 10,473 & $+22.0$ & $-20.9$ \\
+ACM MM & 2025 & 5,330 & 2026 & 7,103 & $+33.3$ & $+0.1$ \\
+KDD & 2024 & 2,046 & 2025 & 2,955 & $+44.4$ & $+50.7$ \\
+WWW & 2025 & 2,062 & 2026 & 3,370 & $+63.4$ & $+55.7$ \\
+S\&P & 2025 & 1,740 & 2026 & 1,995 & $+14.7$ & $-4.7$ \\
+NDSS & 2025 & 1,311 & 2026 & 1,481 & $+13.0$ & $-2.9$ \\
+CCS & 2024 & 1,964 & 2025 & 2,278 & $+16.0$ & $-1.6$ \\
+USENIX Sec. & 2024 & 2,176 & 2025 & 2,385 & $+9.6$ & $+3.8$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Change compares the two latest available editions of each venue. Gap compares the latest count to a log-linear projection from the previous four observed editions using calendar-year spacing. The latest edition is not necessarily a policy change. Years denote conference editions. Source links and policy dates are indexed in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/sources.md}{data catalogue}. USENIX Sec. denotes USENIX Security. Counts refer to different review stages and are never summed.
+\end{table*}
+
+The three machine learning meetings grew at different rates (Table~\ref{tab:all}). NeurIPS main-track volume rose by 42.3\% between 2025 and 2026. The recorded ICML count rose by 97.6\% over the same period. ICLR grew by \Growth{} one edition later. ICML's 2027 eligibility rules fall beyond its observed series.\cite{neur,icml} At AAAI the compiled count rose by 77.5\%. This figure is lower than the organizers' announcement of over 50,000 submissions in 2027.\cite{aaai}
+
+The three natural language processing conferences also grew. EMNLP more than doubled, ACL rose by 45.3\% and NAACL by 30.9\%. These conference-level figures cannot identify the effect of the October 2026 ACL Rolling Review capacity rule. That policy governs review cycles shared across venues, with a maximum of two nominations per qualified contributor.\cite{arr} A valid evaluation would track submissions, lottery assignments and completed reviews in comparable cycles.
+
+Among vision meetings, ICCV and ECCV grew by 39.0\% and 22.0\% between biennial editions. Both fell below their projected trajectories. ACM Multimedia rose 33.3\% and finished about 0.1\% above its projected count. KDD and The Web Conference grew 44.4\% and 63.4\%, respectively. Our KDD research-track series ends in 2025 and cannot evaluate the 2027 reduction from seven to five submissions per cycle.\cite{kdd}
+
+Twelve of the 18 counts exceeded the four-edition projections. All four security meetings grew by 9.6--16.0\% in their last observed intervals. Their counts cover the entire security field. Differences in topic coverage, review cycles and counting stages limit comparisons of growth across fields.
+
+\begin{figure*}[t]
+\centering\resizebox{.97\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\begin{scope}[xshift=0.0cm]
+\node[anchor=west,font=\sffamily\bfseries] at (0,4.56) {a    ICLR};
+\draw[black!16] (0.85,0.3523) -- (7.28,0.3523);
+\node[left] at (.85,0.3523) {5k};
+\draw[black!16] (0.85,1.4468) -- (7.28,1.4468);
+\node[left] at (.85,1.4468) {10k};
+\draw[black!16] (0.85,2.5413) -- (7.28,2.5413);
+\node[left] at (.85,2.5413) {20k};
+\draw[black!16] (0.85,3.6357) -- (7.28,3.6357);
+\node[left] at (.85,3.6357) {40k};
+\draw[dotted] (7.05,0) -- (7.05,4.18);
+\draw[tealblue,line width=1pt,solid] (1.0000,0.2807) -- (1.1134,0.3355) -- (1.2269,0.3903) -- (1.3403,0.4451) -- (1.4537,0.4999) -- (1.5672,0.5547) -- (1.6806,0.6095) -- (1.7941,0.6643) -- (1.9075,0.7191) -- (2.0209,0.7739) -- (2.1344,0.8286) -- (2.2478,0.8834) -- (2.3613,0.9382) -- (2.4747,0.9930) -- (2.5881,1.0478) -- (2.7016,1.1026) -- (2.8150,1.1574) -- (2.9284,1.2122) -- (3.0419,1.2670) -- (3.1553,1.3218) -- (3.2687,1.3766) -- (3.3822,1.4314) -- (3.4956,1.4861) -- (3.6091,1.5409) -- (3.7225,1.5957) -- (3.8359,1.6505) -- (3.9494,1.7053) -- (4.0628,1.7601) -- (4.1762,1.8149) -- (4.2897,1.8697) -- (4.4031,1.9245) -- (4.5166,1.9793) -- (4.6300,2.0341) -- (4.7434,2.0889) -- (4.8569,2.1436) -- (4.9703,2.1984) -- (5.0838,2.2532) -- (5.1972,2.3080) -- (5.3106,2.3628) -- (5.4241,2.4176) -- (5.5375,2.4724);
+\draw[tealblue,line width=1pt,dashed] (5.5375,2.4724) -- (5.5753,2.4907) -- (5.6131,2.5089) -- (5.6509,2.5272) -- (5.6887,2.5454) -- (5.7266,2.5637) -- (5.7644,2.5820) -- (5.8022,2.6002) -- (5.8400,2.6185) -- (5.8778,2.6368) -- (5.9156,2.6550) -- (5.9534,2.6733) -- (5.9912,2.6916) -- (6.0291,2.7098) -- (6.0669,2.7281) -- (6.1047,2.7463) -- (6.1425,2.7646) -- (6.1803,2.7829) -- (6.2181,2.8011) -- (6.2559,2.8194) -- (6.2938,2.8377) -- (6.3316,2.8559) -- (6.3694,2.8742) -- (6.4072,2.8925) -- (6.4450,2.9107) -- (6.4828,2.9290) -- (6.5206,2.9473) -- (6.5584,2.9655) -- (6.5963,2.9838) -- (6.6341,3.0020) -- (6.6719,3.0203) -- (6.7097,3.0386) -- (6.7475,3.0568) -- (6.7853,3.0751) -- (6.8231,3.0934) -- (6.8609,3.1116) -- (6.8987,3.1299) -- (6.9366,3.1482) -- (6.9744,3.1664) -- (7.0122,3.1847) -- (7.0500,3.2029);
+\draw[rust,line width=1pt,solid] (1.0000,0.3365) -- (1.1134,0.3790) -- (1.2269,0.4222) -- (1.3403,0.4660) -- (1.4537,0.5105) -- (1.5672,0.5556) -- (1.6806,0.6013) -- (1.7941,0.6476) -- (1.9075,0.6945) -- (2.0209,0.7421) -- (2.1344,0.7903) -- (2.2478,0.8392) -- (2.3613,0.8886) -- (2.4747,0.9387) -- (2.5881,0.9894) -- (2.7016,1.0408) -- (2.8150,1.0928) -- (2.9284,1.1454) -- (3.0419,1.1986) -- (3.1553,1.2524) -- (3.2687,1.3069) -- (3.3822,1.3620) -- (3.4956,1.4177) -- (3.6091,1.4741) -- (3.7225,1.5311) -- (3.8359,1.5887) -- (3.9494,1.6469) -- (4.0628,1.7058) -- (4.1762,1.7653) -- (4.2897,1.8254) -- (4.4031,1.8862) -- (4.5166,1.9475) -- (4.6300,2.0095) -- (4.7434,2.0722) -- (4.8569,2.1354) -- (4.9703,2.1993) -- (5.0838,2.2638) -- (5.1972,2.3290) -- (5.3106,2.3947) -- (5.4241,2.4611) -- (5.5375,2.5281);
+\draw[rust,line width=1pt,dashed] (5.5375,2.5281) -- (5.5753,2.5506) -- (5.6131,2.5731) -- (5.6509,2.5958) -- (5.6887,2.6184) -- (5.7266,2.6412) -- (5.7644,2.6640) -- (5.8022,2.6869) -- (5.8400,2.7099) -- (5.8778,2.7329) -- (5.9156,2.7560) -- (5.9534,2.7792) -- (5.9912,2.8025) -- (6.0291,2.8258) -- (6.0669,2.8492) -- (6.1047,2.8726) -- (6.1425,2.8961) -- (6.1803,2.9197) -- (6.2181,2.9434) -- (6.2559,2.9671) -- (6.2938,2.9909) -- (6.3316,3.0148) -- (6.3694,3.0387) -- (6.4072,3.0627) -- (6.4450,3.0868) -- (6.4828,3.1110) -- (6.5206,3.1352) -- (6.5584,3.1595) -- (6.5963,3.1838) -- (6.6341,3.2083) -- (6.6719,3.2328) -- (6.7097,3.2573) -- (6.7475,3.2820) -- (6.7853,3.3067) -- (6.8231,3.3315) -- (6.8609,3.3563) -- (6.8987,3.3812) -- (6.9366,3.4062) -- (6.9744,3.4313) -- (7.0122,3.4564) -- (7.0500,3.4816);
+\fill (1.0,0.3381) circle (2pt);
+\node at (1.0,-.22) {2023};
+\fill (2.5125,0.9507) circle (2pt);
+\node at (2.5125,-.22) {2024};
+\fill (4.025,1.6909) circle (2pt);
+\node at (4.025,-.22) {2025};
+\fill (5.5375,2.5265) circle (2pt);
+\node at (5.5375,-.22) {2026};
+\fill (7.05,3.7412) circle (2pt);
+\node at (7.05,-.22) {2027};
+\node[above left] at (7.05,3.7412) {\textbf{42,762}};
+\end{scope}
+\begin{scope}[xshift=8.2cm]
+\node[anchor=west,font=\sffamily\bfseries] at (0,4.56) {b    CVPR};
+\draw[black!16] (0.85,0.3523) -- (7.28,0.3523);
+\node[left] at (.85,0.3523) {5k};
+\draw[black!16] (0.85,1.4468) -- (7.28,1.4468);
+\node[left] at (.85,1.4468) {10k};
+\draw[black!16] (0.85,2.5413) -- (7.28,2.5413);
+\node[left] at (.85,2.5413) {20k};
+\draw[black!16] (0.85,3.6357) -- (7.28,3.6357);
+\node[left] at (.85,3.6357) {40k};
+\draw[dotted] (5.84,0) -- (5.84,4.18);
+\draw[tealblue,line width=1pt,solid] (1.0000,0.8677) -- (1.0908,0.8867) -- (1.1815,0.9058) -- (1.2723,0.9248) -- (1.3630,0.9438) -- (1.4537,0.9628) -- (1.5445,0.9818) -- (1.6352,1.0008) -- (1.7260,1.0199) -- (1.8167,1.0389) -- (1.9075,1.0579) -- (1.9983,1.0769) -- (2.0890,1.0959) -- (2.1798,1.1150) -- (2.2705,1.1340) -- (2.3613,1.1530) -- (2.4520,1.1720) -- (2.5427,1.1910) -- (2.6335,1.2101) -- (2.7242,1.2291) -- (2.8150,1.2481) -- (2.9058,1.2671) -- (2.9965,1.2861) -- (3.0873,1.3052) -- (3.1780,1.3242) -- (3.2687,1.3432) -- (3.3595,1.3622) -- (3.4502,1.3812) -- (3.5410,1.4003) -- (3.6317,1.4193) -- (3.7225,1.4383) -- (3.8133,1.4573) -- (3.9040,1.4763) -- (3.9948,1.4953) -- (4.0855,1.5144) -- (4.1762,1.5334) -- (4.2670,1.5524) -- (4.3578,1.5714) -- (4.4485,1.5904) -- (4.5393,1.6095) -- (4.6300,1.6285);
+\draw[tealblue,line width=1pt,dashed] (4.6300,1.6285) -- (4.6905,1.6412) -- (4.7510,1.6538) -- (4.8115,1.6665) -- (4.8720,1.6792) -- (4.9325,1.6919) -- (4.9930,1.7046) -- (5.0535,1.7172) -- (5.1140,1.7299) -- (5.1745,1.7426) -- (5.2350,1.7553) -- (5.2955,1.7680) -- (5.3560,1.7806) -- (5.4165,1.7933) -- (5.4770,1.8060) -- (5.5375,1.8187) -- (5.5980,1.8314) -- (5.6585,1.8440) -- (5.7190,1.8567) -- (5.7795,1.8694) -- (5.8400,1.8821) -- (5.9005,1.8948) -- (5.9610,1.9074) -- (6.0215,1.9201) -- (6.0820,1.9328) -- (6.1425,1.9455) -- (6.2030,1.9582) -- (6.2635,1.9708) -- (6.3240,1.9835) -- (6.3845,1.9962) -- (6.4450,2.0089) -- (6.5055,2.0215) -- (6.5660,2.0342) -- (6.6265,2.0469) -- (6.6870,2.0596) -- (6.7475,2.0723) -- (6.8080,2.0849) -- (6.8685,2.0976) -- (6.9290,2.1103) -- (6.9895,2.1230) -- (7.0500,2.1357);
+\draw[rust,line width=1pt,solid] (1.0000,0.8991) -- (1.0908,0.9112) -- (1.1815,0.9237) -- (1.2723,0.9365) -- (1.3630,0.9497) -- (1.4537,0.9633) -- (1.5445,0.9772) -- (1.6352,0.9915) -- (1.7260,1.0061) -- (1.8167,1.0210) -- (1.9075,1.0364) -- (1.9983,1.0520) -- (2.0890,1.0681) -- (2.1798,1.0844) -- (2.2705,1.1012) -- (2.3613,1.1182) -- (2.4520,1.1357) -- (2.5427,1.1535) -- (2.6335,1.1716) -- (2.7242,1.1901) -- (2.8150,1.2089) -- (2.9058,1.2281) -- (2.9965,1.2477) -- (3.0873,1.2676) -- (3.1780,1.2878) -- (3.2687,1.3084) -- (3.3595,1.3294) -- (3.4502,1.3507) -- (3.5410,1.3724) -- (3.6317,1.3944) -- (3.7225,1.4167) -- (3.8133,1.4395) -- (3.9040,1.4625) -- (3.9948,1.4860) -- (4.0855,1.5097) -- (4.1762,1.5339) -- (4.2670,1.5584) -- (4.3578,1.5832) -- (4.4485,1.6084) -- (4.5393,1.6339) -- (4.6300,1.6598);
+\draw[rust,line width=1pt,dashed] (4.6300,1.6598) -- (4.6905,1.6773) -- (4.7510,1.6949) -- (4.8115,1.7127) -- (4.8720,1.7306) -- (4.9325,1.7487) -- (4.9930,1.7669) -- (5.0535,1.7853) -- (5.1140,1.8039) -- (5.1745,1.8226) -- (5.2350,1.8415) -- (5.2955,1.8605) -- (5.3560,1.8797) -- (5.4165,1.8990) -- (5.4770,1.9185) -- (5.5375,1.9382) -- (5.5980,1.9580) -- (5.6585,1.9779) -- (5.7190,1.9980) -- (5.7795,2.0183) -- (5.8400,2.0388) -- (5.9005,2.0594) -- (5.9610,2.0801) -- (6.0215,2.1010) -- (6.0820,2.1221) -- (6.1425,2.1433) -- (6.2030,2.1647) -- (6.2635,2.1862) -- (6.3240,2.2079) -- (6.3845,2.2297) -- (6.4450,2.2517) -- (6.5055,2.2739) -- (6.5660,2.2962) -- (6.6265,2.3187) -- (6.6870,2.3413) -- (6.7475,2.3641) -- (6.8080,2.3870) -- (6.8685,2.4101) -- (6.9290,2.4334) -- (6.9895,2.4568) -- (7.0500,2.4804);
+\fill (1.0,0.8870) circle (2pt);
+\node at (1.0,-.22) {2021};
+\fill (2.21,1.1261) circle (2pt);
+\node at (2.21,-.22) {2022};
+\fill (3.42,1.3074) circle (2pt);
+\node at (3.42,-.22) {2023};
+\fill (4.63,1.6719) circle (2pt);
+\node at (4.63,-.22) {2024};
+\fill (5.84,1.8620) circle (2pt);
+\node at (5.84,-.22) {2025};
+\node[above left] at (5.84,1.8620) {\textbf{13,008}};
+\fill (7.05,2.1980) circle (2pt);
+\node at (7.05,-.22) {2026};
+\end{scope}
+\end{tikzpicture}}
+\caption{\textbf{Submission trajectories around policy changes.} \textbf{a}, ICLR. \textbf{b}, CVPR. Points denote conference editions on a common logarithmic scale in thousands of submissions. Vertical lines indicate the first affected edition. Fits use four previous editions. The \textcolor{tealblue}{log-linear} and \textcolor{rust}{log-quadratic} curves extend as dashed projections. The second CVPR observation after the change is held out of both projections. Counts are compared within each venue.}
+\end{figure*}
+\section{Growth before and after the quota}
+A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\cite{1} Their share of all papers cannot be inferred from that percentage.
+
+ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\cite{1,2} We examined public records for six editions, including withdrawals and desk rejections.\cite{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records (Fig.~1a).
+\section{The size of the discontinuity depends on prior acceleration}
+We estimated the change in log submissions at the first affected edition using regression discontinuity in time.\cite{4,5} With a single observation on the right, this estimate is exactly the forecast error from a regression on earlier editions. The log-linear fit projected \Forecast{} submissions for ICLR 2027. Its estimated jump was 0.341 log units, or \Step{} (model-based 95\% interval, 0.1 to 97.6\%). The estimate varied from 32.4 to 48.1\% across three windows (Table~2).
 
 Two checks reveal the sensitivity of that estimate. Moving the threshold back one edition produced a positive gap of 16.2\% in 2026, before the quota. Allowing the log growth rate to change linearly raised the 2027 baseline to \Curved{} and reduced the estimated gap to \Bend{} (95\% interval, $-0.6$ to $+39.8$\%). Fitting curvature leaves only one residual degree of freedom. Neither specification resolves whether the quota reduced submissions relative to an unobserved trajectory.
 
-\head{Contrasting trajectories across venues}
-CVPR introduced a 25-paper quota alongside reviewing obligations in 2025.\refn{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\refn{7--9} The first two observations lay 1.3\% below and 4.0\% above the original log-linear projection, respectively (Fig.~1b). A common-slope model using both post-policy observations estimated a shift of $-0.1$\% ($-16.5$ to $+19.5$\%). A model allowing separate slopes gave $-1.3$\%, with two points determining the entire right-hand line.
+\section{Contrasting trajectories across venues}
+CVPR introduced a 25-paper quota alongside reviewing obligations in 2025.\cite{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\cite{7,8,9} The first two observations lay 1.3\% below and 4.0\% above the original log-linear projection, respectively (Fig.~1b). A common-slope model using both post-policy observations estimated a shift of $-0.1$\% ($-16.5$ to $+19.5$\%). A model allowing separate slopes gave $-1.3$\%, with two points determining the entire right-hand line.
 
-At IJCAI, a fee of US\$100 applied in 2026 unless all authors submitted only that paper within the covered tracks.\refn{10} Submissions fell by 171, from 5,404 to 5,233. The preceding decline was larger at 247 papers.\refn{11} The joint meeting with ECAI and the existing downward trend complicate attribution. At two security conferences, changing the window reversed the sign of the estimated gap. We treat those editions as exploratory benchmarks because the first enforcement date is uncertain.\refn{12,13}
+At IJCAI, a fee of US\$100 applied in 2026 unless all authors submitted only that paper within the covered tracks.\cite{10} Submissions fell by 171, from 5,404 to 5,233. The preceding decline was larger at 247 papers.\cite{11} The joint meeting with ECAI and the existing downward trend complicate attribution. At two security conferences, changing the window reversed the sign of the estimated gap. We treat those editions as exploratory benchmarks because the first enforcement date is uncertain.\cite{12,13}
 
-\medskip
-{\sffamily\small\textbf{Table 1 | Observed submissions relative to projected counts (\%)}\par}
-\begin{center}\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{table*}[t]
+\caption{First-edition deviation from the projected submission count (\%).}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule Venue & Edition & 3 prior & 4 prior & 5 prior & 95\% interval (4 prior)\\\midrule
-\input{results/table}
-\relax
+ICLR & 2027 & $+32.4$ & $+40.6$ & $+48.1$ & $[+0.1, +97.6]$ \\
+CVPR & 2025 & $-3.3$ & $-1.3$ & $+3.6$ & $[-23.2, +27.0]$ \\
+IJCAI & 2026 & $-14.7$ & $-13.2$ & $-13.0$ & $[-48.1, +45.2]$ \\
+NDSS & 2026 & $-19.5$ & $-2.9$ & $+19.8$ & $[-74.1, +263.8]$ \\
+S\&P & 2026 & $-8.1$ & $-4.7$ & $+1.0$ & $[-24.8, +20.7]$ \\
+ICLR (OA) & 2027 & $+40.9$ & $+47.5$ & $+53.5$ & $[+15.0, +89.1]$ \\
+\bottomrule
 \end{tabular*}
-\end{center}
-{\small\sffamily Each row uses one post-policy edition. Positive values indicate counts above the fitted log-linear trend. OA denotes an alternative OpenAccept series for the same ICLR event. NDSS counts papers entering review in 2025 and 2026.\refn{14,15} Intervals assume independent Gaussian errors with constant variance and a correctly specified trend. The four-edition specification has two residual degrees of freedom.\par}
-\newpage
-\head{What the public record captures}
+\par\smallskip\raggedright\footnotesize
+Each row uses one post-policy edition. Positive values indicate counts above the fitted log-linear trend. OA denotes an alternative OpenAccept series for the same ICLR event. NDSS counts papers entering review in 2025 and 2026.\cite{14,15} Intervals assume independent Gaussian errors with constant variance and a correctly specified trend. The four-edition specification has two residual degrees of freedom.
+\end{table*}
+\section{What the public record captures}
 The ICLR result depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
 
-The source also affects the estimated jump. The organizers reported 19,525 format-compliant submissions for ICLR 2026.\refn{16} Paper Copilot reported 19,814 public records and OpenAccept listed 18,949.\refn{3,11} Using OpenAccept throughout yields a gap of 47.5\% in 2027. The two compilations share underlying public records, so agreement in direction provides a check on definitions without independent replication.
+Figure~2 compares the observed gaps with historical forecast errors. The source also affects the estimated jump. The organizers reported 19,525 format-compliant submissions for ICLR 2026.\cite{16} Paper Copilot reported 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using OpenAccept throughout yields a gap of 47.5\% in 2027. The two compilations share underlying public records, so agreement in direction provides a check on definitions without independent replication.
 
-{\centering\input{results/placebos}\par}
-{\sffamily\small\textbf{Fig. 2 | Earlier forecast errors provide a benchmark for apparent jumps.}
-Filled dots show the first affected or candidate edition. Open circles show every earlier edition with four preceding observations. The horizontal axis gives percentage deviations from the log-linear projection. The event falls within the range of earlier deviations at all venues except ICLR, where only one earlier comparison is possible. Historical windows may contain other policy changes.\par}
-\head{Discussion}
+\begin{figure*}[t]
+\centering\resizebox{.97\textwidth}{!}{\begin{tikzpicture}[x=0.095cm,y=.45cm,font=\sffamily\footnotesize]
+\draw[black!18] (-40,.65) -- (-40,5.4);
+\node at (-40,.1) {-40\%};
+\draw[black!18] (-20,.65) -- (-20,5.4);
+\node at (-20,.1) {-20\%};
+\draw[black!18] (0,.65) -- (0,5.4);
+\node at (0,.1) {0\%};
+\draw[black!18] (20,.65) -- (20,5.4);
+\node at (20,.1) {20\%};
+\draw[black!18] (40,.65) -- (40,5.4);
+\node at (40,.1) {40\%};
+\draw[black!18] (60,.65) -- (60,5.4);
+\node at (60,.1) {60\%};
+\draw[black!18] (80,.65) -- (80,5.4);
+\node at (80,.1) {80\%};
+\draw[black!18] (100,.65) -- (100,5.4);
+\node at (100,.1) {100\%};
+\draw[black!55] (0,.65) -- (0,5.4);
+\node[left] at (-41,1) {S\&P};
+\draw[black!55] (-9.1850,1) circle (2.1pt);
+\draw[black!55] (-15.3730,1) circle (2.1pt);
+\draw[black!55] (-6.2751,1) circle (2.1pt);
+\draw[black!55] (16.5140,1) circle (2.1pt);
+\draw[black!55] (8.1315,1) circle (2.1pt);
+\fill[tealblue] (-4.7386,1) circle (3pt);
+\node[left] at (-41,2) {NDSS};
+\draw[black!55] (2.0365,2) circle (2.1pt);
+\draw[black!55] (-27.5895,2) circle (2.1pt);
+\draw[black!55] (6.6930,2) circle (2.1pt);
+\draw[black!55] (20.0782,2) circle (2.1pt);
+\draw[black!55] (88.7403,2) circle (2.1pt);
+\fill[tealblue] (-2.8749,2) circle (3pt);
+\node[left] at (-41,3) {IJCAI};
+\draw[black!55] (-34.8408,3) circle (2.1pt);
+\draw[black!55] (-7.4369,3) circle (2.1pt);
+\draw[black!55] (6.9976,3) circle (2.1pt);
+\draw[black!55] (26.1938,3) circle (2.1pt);
+\draw[black!55] (-8.2400,3) circle (2.1pt);
+\fill[tealblue] (-13.2325,3) circle (3pt);
+\node[left] at (-41,4) {CVPR};
+\draw[black!55] (-24.9363,4) circle (2.1pt);
+\draw[black!55] (-18.0372,4) circle (2.1pt);
+\draw[black!55] (-3.7539,4) circle (2.1pt);
+\draw[black!55] (13.7508,4) circle (2.1pt);
+\fill[tealblue] (-1.2606,4) circle (3pt);
+\node[left] at (-41,5) {ICLR};
+\draw[black!55] (16.1947,5) circle (2.1pt);
+\fill[tealblue] (40.6161,5) circle (3pt);
+\end{tikzpicture}}
+\caption{\textbf{Earlier forecast errors provide a benchmark for apparent jumps.} Filled dots show the first affected or candidate edition. Open circles show every earlier edition with four preceding observations. The horizontal axis gives percentage deviations from the log-linear projection. The event falls within the range of earlier deviations at all venues except ICLR, where only one earlier comparison is possible. Historical windows may contain other policy changes.}
+\end{figure*}
+\section{Discussion}
 Annual totals answer a practical question for organizers. ICLR faced more than twice as many visible submissions in the first edition covered by the quota. The same observation is compatible with substantial deterrence if latent demand grew even faster. Policy adoption may itself respond to anticipated growth. In addition, the general cap and the reciprocal-review rule started together. The data cannot separate them.
 
-The two rules may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\refn{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
+The two rules may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\cite{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
 
 A direct test would require anonymized author--paper links, registration order, eligibility at the deadline and a record of manuscripts submitted elsewhere. Applying the policy to earlier submission lists would quantify how many distinct manuscripts exceed a cap under fixed behaviour. A separate longitudinal analysis could then test whether previously exposed authors reduce submissions, change teams or move to other venues. The distinction is crucial for estimating system-wide demand.
 
-\head{Methods}
-\textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. We selected ICLR as the focal event, CVPR for two post-policy editions, IJCAI for a fee change and NDSS and IEEE S\&P as exploratory comparisons. Selection was retrospective. No pooled estimate was computed. Conference totals can include repeat submissions or distinct review stages. We did not sum them across venues. The policy inventory records documented rules even when adoption dates or subsequent outcomes are unavailable.
-\newpage
-\head{Estimation and reproducibility}
+\section{Methods}
+\textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. OpenAccept supplied 155 panel entries. Ten came from CVPR, NeurIPS and NDSS reports. We retrieved the source tables again and matched all 155 year--count pairs and all six Paper Copilot totals. For the ten organizer entries we checked the numbers in the source text. This weaker check does not validate the denominator. Table~1 uses a common endpoint diagnostic. For each venue we regress log counts on the year of each of the four observations preceding the last available edition. We preserve biennial and irregular spacing. Table~2 instead anchors the fit to a policy date. For example, the CVPR endpoint fit includes 2025, whereas the policy fit excludes it. We selected ICLR as the focal event, CVPR for two post-policy editions, IJCAI for a fee change and NDSS and IEEE S\&P as exploratory comparisons. Selection was retrospective. No pooled estimate was computed. Conference totals can include repeat submissions or distinct review stages. We did not sum them across venues. The policy inventory records documented rules even when adoption dates or subsequent outcomes are unavailable.
+
+\subsection{Estimation and reproducibility}
 For conference edition $t$ and first affected edition $c$, define $x=t-c$ and $D=1$ for $x\geq 0$ and zero otherwise. We fitted equal-weight ordinary least squares within each venue,
 \[
 \log N_t=\alpha+\beta x+\tau D+\varepsilon_t.
@@ -81,25 +226,71 @@ The main window includes $x=-4,\ldots,0$. We report $100(\exp(\tau)-1)$ and expo
 
 For CVPR we also include $x=1$ and fit models with and without $xD$. With only one post-policy observation, $xD$ would be identically zero. No observed edition lies between $x=-1$ and $0$. The sparse, discrete running variable prevents a credible local continuity test or robust estimation of serial correlation. Intervals describe sampling uncertainty under the chosen error model. They omit model selection, measurement error and simultaneous policy changes. We make no multiplicity-adjusted or causal claims.\par \textbf{Outcome construction.} We transcribed the Total column of the Paper Copilot legacy series and retained the same source for all editions. For the status check we subtracted the desk-rejection column and then the withdrawal column from the listed total. This calculation assumes disjoint status categories at the snapshot. Reclassification after decisions can change these counts. Missing years were never interpolated.
 
-\textbf{Data and code availability.} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates all estimates, the figure and the table offline. Live database reconstruction and author-level records are outside this release.
+\section*{Data and code availability} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates all estimates, the figure and the table offline. Live database reconstruction and author-level records are outside this release.
 
-\head{References}
-{\small\setlength{\parskip}{2pt}
-\src{1}{https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/}{ICLR Programme Chairs. Submission policies for ICLR 2027 (2026).}
-\src{2}{https://iclr.cc/Conferences/2027/AuthorGuidelines}{ICLR. Author guidelines for ICLR 2027.}
-\src{3}{https://legacy.papercopilot.com/statistics/ICLR-statistics/}{Paper Copilot. ICLR statistics, OpenReview totals and status counts (2022--2027).}
-\src{4}{https://www.nber.org/papers/w23602}{Hausman, C. \& Rapson, D. S. Regression discontinuity in time. NBER Working Paper 23602 (2017).}
-\src{5}{https://arxiv.org/abs/1606.04086}{Kolesár, M. \& Rothe, C. Inference in regression discontinuity designs with a discrete running variable.}
-\src{6}{https://cvpr.thecvf.com/Conferences/2025/CVPRChanges}{CVPR. Changes to submission and reviewing policies (2025).}
-\src{7}{https://cvpr.thecvf.com/Conferences/2024/News/Oral_Papers}{CVPR. Oral paper announcement and submission counts (2024).}
-\src{8}{https://cvpr.thecvf.com/Conferences/2025/News/Technical_Program}{CVPR. Technical programme announcement (2025).}
-\src{9}{https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program}{CVPR. Technical programme announcement (2026).}
-\src{10}{https://2026.ijcai.org/primary-paper-initiative/}{IJCAI--ECAI. Primary Paper Initiative (2026).}
-\src{11}{https://openaccept.org/}{OpenAccept. Historical conference statistics. Individual URLs are indexed in data/counts.csv.}
-\src{12}{https://www.ndss-symposium.org/ndss2026/submissions/call-for-papers/}{NDSS. Call for papers (2026).}
-\src{13}{https://sp2026.ieee-security.org/cfpapers.html}{IEEE Symposium on Security and Privacy. Call for papers (2026).}
-\src{14}{https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2025).}
-\src{15}{https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2026).}
-\src{16}{https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/}{ICLR. A retrospective on the ICLR 2026 review process (2026).}
-}
+\setlength{\bibsep}{2pt}\begin{thebibliography}{99}
+\bibitem{neur}\href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{NeurIPS. Reflections on the 2026 main track review process (2026).}
+\bibitem{icml}\href{https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas}{ICML. Reciprocal reviewing and submission quotas (2027).}
+\bibitem{aaai}\href{https://aaai.org/aaai-letter-to-the-ai-community/}{AAAI. Letter to the AI community (2026).}
+\bibitem{arr}\href{https://aclrollingreview.org/sustainable-reviewing-2026}{ACL Rolling Review. Sustainable reviewing policy (2026).}
+\bibitem{kdd}\href{https://kdd2027.kdd.org/research-track-call-for-papers/}{KDD. Research track call for papers (2027).}
+\bibitem{1}\href{https://blog.iclr.cc/2026/09/02/submission-policies-for-iclr-2027/}{ICLR Programme Chairs. Submission policies for ICLR 2027 (2026).}
+\bibitem{2}\href{https://iclr.cc/Conferences/2027/AuthorGuidelines}{ICLR. Author guidelines for ICLR 2027.}
+\bibitem{3}\href{https://legacy.papercopilot.com/statistics/ICLR-statistics/}{Paper Copilot. ICLR statistics, OpenReview totals and status counts (2022--2027).}
+\bibitem{4}\href{https://www.nber.org/papers/w23602}{Hausman, C. \& Rapson, D. S. Regression discontinuity in time. NBER Working Paper 23602 (2017).}
+\bibitem{5}\href{https://arxiv.org/abs/1606.04086}{Kolesár, M. \& Rothe, C. Inference in regression discontinuity designs with a discrete running variable.}
+\bibitem{6}\href{https://cvpr.thecvf.com/Conferences/2025/CVPRChanges}{CVPR. Changes to submission and reviewing policies (2025).}
+\bibitem{7}\href{https://cvpr.thecvf.com/Conferences/2024/News/Oral_Papers}{CVPR. Oral paper announcement and submission counts (2024).}
+\bibitem{8}\href{https://cvpr.thecvf.com/Conferences/2025/News/Technical_Program}{CVPR. Technical programme announcement (2025).}
+\bibitem{9}\href{https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program}{CVPR. Technical programme announcement (2026).}
+\bibitem{10}\href{https://2026.ijcai.org/primary-paper-initiative/}{IJCAI--ECAI. Primary Paper Initiative (2026).}
+\bibitem{11}\href{https://openaccept.org/}{OpenAccept. Historical conference statistics. Individual URLs are indexed in data/counts.csv.}
+\bibitem{12}\href{https://www.ndss-symposium.org/ndss2026/submissions/call-for-papers/}{NDSS. Call for papers (2026).}
+\bibitem{13}\href{https://sp2026.ieee-security.org/cfpapers.html}{IEEE Symposium on Security and Privacy. Call for papers (2026).}
+\bibitem{14}\href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2025).}
+\bibitem{15}\href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf}{NDSS. Message from the programme chairs (2026).}
+\bibitem{16}\href{https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/}{ICLR. A retrospective on the ICLR 2026 review process (2026).}
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\section*{Extended Data | Submission policies and source records}
+\noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.
+
+\medskip
+{\small\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrr@{}}
+\toprule
+Venue & Policy & Selected rule & Earlier & Latest\\\midrule
+NeurIPS & \href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{2026} & Reciprocal review and sanctions & \href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{2025} & \href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{2026} \\
+ICML & \href{https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas}{2027} & 20 per author and eligibility rules & \href{https://openaccept.org/c/ai/icml/}{2025} & \href{https://openaccept.org/c/ai/icml/}{2026} \\
+ICLR & \href{https://iclr.cc/Conferences/2027/AuthorGuidelines}{2027} & 20 per author and one without reviewer & \href{https://legacy.papercopilot.com/statistics/ICLR-statistics/}{2026} & \href{https://legacy.papercopilot.com/statistics/ICLR-statistics/}{2027} \\
+AAAI & \href{https://aaai.org/conference/aaai/aaai-27/submission-instructions/}{2027} & 10 in technical track with exclusions & \href{https://openaccept.org/c/ai/aaai/}{2026} & \href{https://openaccept.org/c/ai/aaai/}{2027} \\
+IJCAI & \href{https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/}{2026} & 8 per author and conditional fee & \href{https://openaccept.org/c/ai/ijcai/}{2025} & \href{https://openaccept.org/c/ai/ijcai/}{2026} \\
+ACL & \href{https://aclrollingreview.org/sustainable-reviewing-2026}{2026.10} & ARR contributor capacity & \href{https://openaccept.org/c/ai/acl/}{2025} & \href{https://openaccept.org/c/ai/acl/}{2026} \\
+EMNLP & \href{https://aclrollingreview.org/sustainable-reviewing-2026}{2026.10} & ARR contributor capacity & \href{https://openaccept.org/c/ai/emnlp/}{2025} & \href{https://openaccept.org/c/ai/emnlp/}{2026} \\
+NAACL & \href{https://aclrollingreview.org/sustainable-reviewing-2026}{2026.10} & ARR contributor capacity & \href{https://openaccept.org/c/ai/naacl/}{2024} & \href{https://openaccept.org/c/ai/naacl/}{2025} \\
+CVPR & \href{https://cvpr.thecvf.com/Conferences/2025/CVPRChanges}{2025} & 25 and reviewing obligation & \href{https://cvpr.thecvf.com/Conferences/2025/News/Technical_Program}{2025} & \href{https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program}{2026} \\
+ICCV & \href{https://iccv.thecvf.com/Conferences/2025/Changes}{2025} & 25 per author & \href{https://openaccept.org/c/ai/iccv/}{2023} & \href{https://openaccept.org/c/ai/iccv/}{2025} \\
+ECCV & \href{https://eccv.ecva.net/Conferences/2026/WhatIsNew}{2026} & Review service if invited & \href{https://openaccept.org/c/ai/eccv/}{2024} & \href{https://openaccept.org/c/ai/eccv/}{2026} \\
+ACM MM & \href{https://2026.acmmm.org/site/cfp-guidelines.html}{2026} & 10 across three tracks & \href{https://openaccept.org/zh-CN/c/gm/acm-mm/}{2025} & \href{https://openaccept.org/zh-CN/c/gm/acm-mm/}{2026} \\
+KDD & \href{https://kdd2026.kdd.org/research-track-call-for-papers/}{2026} & 7 per research cycle & \href{https://openaccept.org/c/dm/kdd/}{2024} & \href{https://openaccept.org/c/dm/kdd/}{2025} \\
+WWW & \href{https://www2026.thewebconf.org/calls/research-tracks.html}{2026} & 7 across research tracks & \href{https://openaccept.org/c/new/www/}{2025} & \href{https://openaccept.org/c/new/www/}{2026} \\
+S\&P & \href{https://sp2026.ieee-security.org/cfpapers.html}{2026} & 6 per cycle & \href{https://openaccept.org/c/sec/ieee-sandp/}{2025} & \href{https://openaccept.org/c/sec/ieee-sandp/}{2026} \\
+NDSS & \href{https://www.ndss-symposium.org/ndss2026/submissions/call-for-papers/}{2026} & 6 per cycle & \href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2025_Proceedings_Front_Matter.pdf}{2025} & \href{https://www.ndss-symposium.org/wp-content/uploads/NDSS2026_Proceedings_Front_Matter.pdf}{2026} \\
+CCS & \href{https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html}{2026} & 7 per cycle & \href{https://openaccept.org/c/sec/ccs/}{2024} & \href{https://openaccept.org/c/sec/ccs/}{2025} \\
+USENIX Sec. & \href{https://www.usenix.org/conference/usenixsecurity26/call-for-papers}{2026} & 7 per cycle & \href{https://openaccept.org/zh-CN/c/sec/usenix-security/}{2024} & \href{https://openaccept.org/zh-CN/c/sec/usenix-security/}{2025} \\
+\bottomrule
+\end{tabular*}\par}
+
+\bigskip
+\noindent\textbf{How to read the rules.}
+Each quota applies to individual authors, including co-authors. At ICLR, an author can appear on at most one paper with no eligible reciprocal reviewer on the team. At ICML, the 2027 cap is accompanied by eligibility and service conditions. The October 2026 ARR policy applies at the review-cycle level. Each qualified contributor may support up to two submissions. The conference years listed for ACL, EMNLP and NAACL cannot be treated as separate dates of ARR adoption.
+
+\medskip
+\noindent\textbf{Downloadable records.}
+The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/counts.csv}{historical panel} includes an alternative ICLR series. Table~1 instead uses the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/iclr.csv}{six-edition Paper Copilot series}. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/source_audit.csv}{source audit} separates structured matches from numeric mentions. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/coverage.csv}{comparison file} records each forecast window, unrounded input counts and projected volumes. These aggregate records contain no author-level identifiers.
+
+\medskip
+\noindent\textbf{Limits of comparison.}
+AAAI and ICCV compilation totals can differ from the counts announced by organizers. NDSS counts entering review exclude out-of-scope and non-compliant records. Security meetings include all research topics. Revisions, multiple review cycles and shared submission systems preclude a unique manuscript count across conferences.
 \end{document}

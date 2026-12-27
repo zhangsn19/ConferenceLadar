@@ -122,6 +122,8 @@ def main():
                                yoy_pct=100*(n/series[t-1]-1) if t-1 in series else ''))
     save('annual.csv', annual)
     from figures import render
+    from coverage_panel import render_panel
+    render_panel(data)
     render(data, estimates, checks)
     print(len(annual), 'series-year rows including alternatives;', len(estimates), 'model fits')
     print(checks)

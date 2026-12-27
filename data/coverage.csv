@@ -1,0 +1,19 @@
+venue,group,edition,rule
+NeurIPS,Machine learning,2026,Reciprocal review and sanctions
+ICML,Machine learning,2027,20 per author and eligibility rules
+ICLR,Machine learning,2027,20 per author and one without reviewer
+AAAI,AI,2027,10 in technical track with exclusions
+IJCAI,AI,2026,8 per author and conditional fee
+ACL,NLP,2026.10,ARR contributor capacity
+EMNLP,NLP,2026.10,ARR contributor capacity
+NAACL,NLP,2026.10,ARR contributor capacity
+CVPR,Vision,2025,25 and reviewing obligation
+ICCV,Vision,2025,25 per author
+ECCV,Vision,2026,Review service if invited
+MM,Multimedia,2026,10 across three tracks
+KDD,Data and Web,2026,7 per research cycle
+WWW,Data and Web,2026,7 across research tracks
+S&P,Security,2026,6 per cycle
+NDSS,Security,2026,6 per cycle
+CCS,Security,2026,7 per cycle
+USENIX,Security,2026,7 per cycle

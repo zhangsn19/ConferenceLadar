@@ -3,6 +3,7 @@ all: test paper
 
 analysis:
 	python3 reproduce.py
+	python3 assemble.py
 
 test: analysis
 	python3 -m unittest -v

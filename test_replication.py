@@ -69,3 +69,42 @@ class ReplicationTests(unittest.TestCase):
                     self.assertEqual(a[k],v)
                 else:
                     self.assertAlmostEqual(float(a[k]),v,delta=1e-6)
+
+class CoverageTests(unittest.TestCase):
+    def test_full_panel(self):
+        with (OUT/'coverage.csv').open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual({r['venue'] for r in rows}, set(load())-{'ICLR_OA'})
+        self.assertEqual(len(rows),18)
+        self.assertEqual(sum(float(r['change_pct'])>0 for r in rows),17)
+        self.assertEqual(sum(float(r['gap_pct'])>0 for r in rows),12)
+        for r in rows:
+            years = list(map(int, r['fit_years'].split()))
+            self.assertEqual(len(set(years)),4)
+            self.assertLess(max(years),int(r['latest']))
+            self.assertEqual(max(years),int(r['previous']))
+            self.assertEqual(int(r['latest_count']),load()[r['venue']][int(r['latest'])])
+
+    def test_coverage_audit(self):
+        rows = read('source_audit.csv')
+        self.assertEqual(len(rows),175)
+        self.assertEqual(sum(r['check']=='match' for r in rows),165)
+        self.assertEqual(sum(r['check']=='number_present' for r in rows),10)
+        index = {(r['file'],r['venue'],r['year'],r['field']):r for r in rows}
+        for name in ('counts','iclr','status'):
+            for r in read(name+'.csv'):
+                for field in (['withdrawn','desk_rejected'] if name=='status' else ['total']):
+                    row = index[name,r.get('venue','ICLR'),r['year'],field]
+                    self.assertEqual(row['frozen'],r.get(field) or r['count'])
+                    self.assertEqual(row['source'],r['source'])
+                    if row['check']=='match':
+                        self.assertEqual(row['extracted'],row['frozen'])
+
+    def test_public_tables(self):
+        from audit_sources import extract
+        src = '<tr><td><a>2025</a></td><td>2,955</td></tr><tr><td>2025</td><td>816</td></tr>'
+        self.assertEqual(extract(src,'OpenAccept')[2025,'total'],2955)
+        pc = '<tr><td>ICLR 2027</td><td>42762<br>min: 1</td>'+'<td>-</td>'*6
+        pc += '<td>7422 (17%)</td><td>-</td><td>2204</td></tr>'
+        self.assertEqual(extract(pc,'Paper Copilot'),
+                         {(2027,'total'):42762,(2027,'withdrawn'):7422,(2027,'desk_rejected'):2204})
