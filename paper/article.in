@@ -4,10 +4,11 @@
 \definecolor{rust}{HTML}{BD5224}
 \hypersetup{colorlinks=true,urlcolor=tealblue,citecolor=tealblue,linkcolor=black}
 \input{results/numbers}
+\input{results/coefficients}
 \begin{document}
 \title[Conference submission policies]{Submission growth under author quotas at artificial intelligence conferences}
 \author{\fnm{ConferenceLadar} \sur{working paper}}
-\abstract{Across 18 conferences in machine learning and related fields, 17 recorded more submissions in their most recent observed edition than in the preceding one. The largest proportional increases occurred at EMNLP and ICLR. We distinguish these changes from discontinuities around policy adoption. ICLR recorded \Count{} public submissions under its new author quotas, up \Growth{}. The count was \Step{} above a log-linear projection and \Bend{} above a projection allowing prior growth to accelerate. At CVPR the first capped edition was 1.3\% below its log-linear projection. With only one or two post-policy editions, these differences cannot identify the number of submissions deterred.}
+\abstract{Seventeen of 18 conferences recorded more submissions in their latest observed edition than in the preceding one. We examine whether the first edition under a quota departed from growth at contemporaneous meetings. We fit separate regressions with conference and edition-year fixed effects and a relative linear trend. At ICLR, public submissions rose by \Growth{}, yet the ratio of ICLR to AAAI submissions was 3.7\% below its projected trend. AAAI was the only available comparison in 2027. At CVPR the relative gap was 16.5\% below trend across 13 comparison venues. Both estimates have wide intervals. The direction of the ICLR estimate changes with the trend specification. The evidence does not establish how many submissions the quotas deterred.}
 \keywords{peer review, conference submissions, regression discontinuity in time}
 \maketitle
 
@@ -17,127 +18,117 @@ Growth in submissions creates a practical problem for conference organizers. A q
 \begin{table*}[t]
 \caption{Submission volumes by conference and edition.}\label{tab:all}
 \centering\small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Conference & Earlier year & Earlier count & Latest year & Latest count & Change (\%) & Gap (\%)\\\midrule
+Conference & Earlier year & Earlier count & Latest year & Latest count & Change (\%)\\\midrule
 \input{results/coverage}
 \bottomrule
 \end{tabular*}
 \par\smallskip\raggedright\footnotesize
-Change compares the two latest available editions of each venue. Gap compares the latest count to a log-linear projection from the previous four observed editions using calendar-year spacing. The latest edition is not necessarily a policy change. Years denote conference editions. Source links and policy dates are indexed in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/sources.md}{data catalogue}. USENIX Sec. denotes USENIX Security. Counts refer to different review stages and are never summed.
+Change compares the two latest available editions of each venue. The latest edition is not necessarily a policy change. Years denote conference editions. Source links and policy dates are indexed in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/sources.md}{data catalogue}. USENIX Sec. denotes USENIX Security. Counts refer to different review stages and are never summed.
 \end{table*}
-
-We compare two quantities for each conference (Table~\ref{tab:all}). Let $N_t$ denote its submission count in edition year $t$, $T$ the latest year and $P$ the preceding observed year. We fit $\ln N_t=a+b(t-T)+u_t$ by ordinary least squares (OLS) to the four earlier editions, retaining their actual year spacing. The projected count at $T$ is $e^{\hat a}$. In percentage terms,
-\begin{equation}\label{eq:endpoint}
-\begin{aligned}
-\mathrm{Change}&=100(N_T/N_P-1),\\
-\mathrm{Gap}&=100(N_T/e^{\hat a}-1).
-\end{aligned}
-\end{equation}
-The first quantity measures growth between editions. The second measures departure from the recent trend. Neither calculation uses the date of a policy change.
-
 The three machine learning meetings grew at different rates (Table~\ref{tab:all}). NeurIPS main-track volume rose by 42.3\% between 2025 and 2026. The recorded ICML count rose by 97.6\% over the same period. ICLR grew by \Growth{} one edition later. ICML's 2027 eligibility rules fall beyond its observed series.\cite{neur,icml} At AAAI the compiled count rose by 77.5\%. This figure is lower than the organizers' announcement of over 50,000 submissions in 2027.\cite{aaai}
 
 The three natural language processing conferences also grew. EMNLP more than doubled, ACL rose by 45.3\% and NAACL by 30.9\%. These conference-level figures cannot identify the effect of the October 2026 ACL Rolling Review capacity rule. That policy governs review cycles shared across venues, with a maximum of two nominations per qualified contributor.\cite{arr} A valid evaluation would track submissions, lottery assignments and completed reviews in comparable cycles.
 
-Among vision meetings, ICCV and ECCV grew by 39.0\% and 22.0\% between biennial editions. Both fell below their projected trajectories. ACM Multimedia rose 33.3\% and finished about 0.1\% above its projected count. KDD and The Web Conference grew 44.4\% and 63.4\%, respectively. Our KDD research-track series ends in 2025 and cannot evaluate the 2027 reduction from seven to five submissions per cycle.\cite{kdd}
+Among vision meetings, ICCV and ECCV grew by 39.0\% and 22.0\% between biennial editions. ACM Multimedia rose by 33.3\%. KDD and The Web Conference grew 44.4\% and 63.4\%, respectively. Our KDD research-track series ends in 2025 and cannot evaluate the 2027 reduction from seven to five submissions per cycle.\cite{kdd}
 
-Twelve of the 18 counts exceeded the four-edition projections. All four security meetings grew by 9.6--16.0\% in their last observed intervals. Their counts cover the entire security field. Differences in topic coverage, review cycles and counting stages limit comparisons of growth across fields.
+All four security meetings grew by 9.6--16.0\% in their last observed intervals. Their counts cover the entire security field. Differences in topic coverage, review cycles and counting stages limit comparisons of growth across fields.
 
-\begin{figure*}[t]
-\centering\resizebox{.97\textwidth}{!}{\input{results/trends}}
-\caption{\textbf{Submission trajectories around policy changes.} \textbf{a}, ICLR. \textbf{b}, CVPR. Points denote conference editions on a common logarithmic scale in thousands of submissions. Vertical lines indicate the first affected edition. Fits use four previous editions. The \textcolor{tealblue}{log-linear} and \textcolor{rust}{log-quadratic} curves extend as dashed projections. The second CVPR observation after the change is held out of both projections. Counts are compared within each venue.}
-\end{figure*}
 \section{Growth before and after the quota}
 A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\cite{1} Their share of all papers cannot be inferred from that percentage.
 
-ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\cite{1,2} We examined public records for six editions, including withdrawals and desk rejections.\cite{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records (Fig.~1a).
-\section{Estimating the discontinuity at policy adoption}
-Table~2 centres time on policy edition $c$. For each venue, let $x_t=t-c$ and let $D_t$ equal one from edition $c$ onwards and zero before it. We estimate the following time discontinuity by equal-weight OLS over $x_t=-4,-3,-2,-1,0$.\cite{4,5}
-\begin{equation}\label{eq:rd}
-\ln N_t=\alpha+\beta x_t+\tau D_t+\varepsilon_t.
-\end{equation}
-Here $\beta$ is the annual log trend and $\tau$ is the level shift at the cutoff.
-With one post-policy edition, the fitted model passes through $N_c$ exactly. The estimated shift is therefore the log forecast error. We report the corresponding percentage gap $\widehat J$.
-\begin{equation}\label{eq:jump}
+ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\cite{1,2} We examined public records for six editions, including withdrawals and desk rejections.\cite{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records.
+
+\section{Discontinuities relative to other conferences}
+The policy question depends on how rapidly submissions were growing elsewhere. For each event we compare the focal conference with meetings observed in the same five years (Table~2). We fit the following regression separately for each cutoff $c$.\cite{4,5}
+\begin{equation}\label{eq:fe}
 \begin{aligned}
-\widehat N_c^{\,\mathrm{trend}}&=\exp(\hat\alpha),\\
-\hat\tau&=\ln(N_c/\widehat N_c^{\,\mathrm{trend}}),\\
+\ln N_{it}={}&\alpha_i+\lambda_t+\beta F_i x_t\\
+&+\tau F_i D_t+\varepsilon_{it}.
+\end{aligned}
+\end{equation}
+Here $N_{it}$ counts submissions to venue $i$ in edition year $t$, $F_i$ indicates the focal venue, $x_t=t-c$ and $D_t=1$ at and after $c$. The window runs from $c-4$ through $c$. Venue effects $\alpha_i$ absorb persistent differences in size. Year effects $\lambda_t$ absorb common movements in log counts. The interaction $F_i x_t$ allows the focal venue to grow at a different rate. Only one post-policy edition enters each fit.
+
+\begin{figure*}[t]
+\centering\resizebox{.95\textwidth}{!}{\input{results/relative}}
+\caption{\textbf{Submission ratios relative to their pre-policy trends.} Each point is the observed focal-to-peer ratio divided by its four-year fitted trend, minus one, in percent. The line at zero marks the projected trend. The final point in each panel is the fixed-effects estimate on the percentage scale. Earlier points are in-sample deviations. \textbf{a}, ICLR relative to AAAI. \textbf{b}, CVPR relative to the geometric mean across 13 peers.}
+\end{figure*}
+
+Let $R_t$ be the ratio of focal volume to the geometric mean across the $m$ comparison venues in set $C$. In a balanced panel, subtracting the peer mean in logs removes $\lambda_t$. The coefficient on $D_t$ in the resulting regression is identical to $\hat\tau$ from equation~\eqref{eq:fe}.
+\begin{equation}\label{eq:ratio}
+\begin{aligned}
+R_t&=\frac{N_{ft}}{(\prod_{i\in C} N_{it})^{1/m}},\\
+\ln R_t&=a+\beta x_t+\tau D_t+u_t,\\
 \widehat J&=100\{\exp(\hat\tau)-1\}.
 \end{aligned}
 \end{equation}
-For ICLR, fitting equation~\eqref{eq:rd} to the 2023--2027 editions gives the following estimates, with $x_t=t-2027$.
-\begin{equation}\label{eq:fitted}
+The subscript $f$ denotes the focal venue. With only one post-policy observation, $\hat\tau=\ln R_c-\hat a$. A negative value means that the ratio fell below its projected trajectory, even if total submissions grew.
+
+\section{ICLR has only one contemporary comparison}
+Only ICLR and AAAI have 2027 observations. For these two conferences, the estimated relative trend is
+\begin{equation}\label{eq:worked}
 \begin{aligned}
-\widehat{\ln N_t}={}&\LogBase+\LogSlope\,x_t\\
-&+\LogJump\,D_t.
+\widehat{\ln R_t}={}&\RatioBase+\RatioSlope\,x_t\\
+&\RatioJump\,D_t.
 \end{aligned}
 \end{equation}
-At $x_t=0$, setting $D_t=0$ projects \Forecast{} submissions from the 2023--2026 trend. Substituting the observed count into equation~\eqref{eq:jump} gives
-\begin{equation}\label{eq:example}
-\begin{aligned}
-\hat\tau&\simeq\ln\!\left(\frac{\text{\Count}}{\text{\Forecast}}\right)
-\simeq\LogJump,\\
-\widehat J&\simeq 100(e^{\LogJump}-1)\simeq\JumpNumber.
-\end{aligned}
-\end{equation}
-The \Step{} departure from trend (model-based 95\% interval, 0.1 to 97.6\%) uses the projected count as its denominator. The \Growth{} increase uses the 2026 count of 19,814. The estimated departure ranged from 32.4 to 48.1\% across the three windows. A positive forecast error alone does not establish that the quota increased submissions.
-
-Two checks reveal the sensitivity of that estimate. Moving the threshold back one edition produced a positive gap of 16.2\% in 2026, before the quota. Adding $\gamma x_t^2$ to equation~\eqref{eq:rd} allows the log growth rate to change linearly. This raised the 2027 baseline to \Curved{} and reduced the estimated gap to \Bend{} (95\% interval, $-0.6$ to $+39.8$\%). Fitting curvature leaves only one residual degree of freedom. Neither specification resolves whether the quota reduced submissions relative to an unobserved trajectory.
-
-\section{Contrasting trajectories across venues}
-CVPR introduced a 25-paper quota alongside reviewing obligations in 2025.\cite{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\cite{7,8,9} The first two observations lay 1.3\% below and 4.0\% above the original log-linear projection, respectively (Fig.~1b). A common-slope model using both post-policy observations estimated a shift of $-0.1$\% ($-16.5$ to $+19.5$\%). Adding $\delta x_tD_t$ to equation~\eqref{eq:rd} allows the slope to change from $\beta$ to $\beta+\delta$. This fit gave $-1.3$\%, with two points determining the entire right-hand line.
-
-At IJCAI, a fee of US\$100 applied in 2026 unless all authors submitted only that paper within the covered tracks.\cite{10} Submissions fell by 171, from 5,404 to 5,233. The preceding decline was larger at 247 papers.\cite{11} The joint meeting with ECAI and the existing downward trend complicate attribution. At two security conferences, changing the window reversed the sign of the estimated gap. We treat those editions as exploratory benchmarks because the first enforcement date is uncertain.\cite{12,13}
+The 2027 ratio was $42{,}762/42{,}024=1.018$, compared with a projected $e^{\RatioBase}=1.057$. This gives $100(e^{\RatioJump}-1)\simeq -3.7$ per cent (Fig.~1a). The model-based 95\% interval spans $-59.1$ to $+126.7$\%. AAAI also limits submissions. Its 2027 quota excludes two special tracks previously counted towards the limit.\cite{aaai26,aaai27} A change in its reporting or policy directly affects this comparison.
 
 \begin{table*}[t]
-\caption{First-edition deviation from the projected submission count (\%).}
+\caption{First-edition discontinuities with conference and edition-year fixed effects.}
 \centering\small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule Venue & Edition & 3 prior & 4 prior & 5 prior & 95\% interval (4 prior)\\\midrule
-\input{results/table}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Venue & Cutoff & Peers & Rows & $\hat\tau$ & $\widehat J$ (\%) & 95\% interval (\%)\\\midrule
+\input{results/twfe}
 \bottomrule
 \end{tabular*}
 \par\smallskip\raggedright\footnotesize
-Each row uses one post-policy edition. Positive values indicate counts above the fitted log-linear trend. OA denotes an alternative OpenAccept series for the same ICLR event. NDSS counts papers entering review in 2025 and 2026.\cite{14,15} Intervals assume independent Gaussian errors with constant variance and a correctly specified trend. The four-edition specification has two residual degrees of freedom.
+Each model uses five years and a focal linear trend. Rows count venue--years within each model. Windows overlap. The final row substitutes OpenAccept (OA) for Paper Copilot at ICLR. Intervals derive from five annual log ratios with two residual degrees of freedom. NDSS and IEEE S\&P have candidate cutoffs. All models are exploratory.
 \end{table*}
+
+\section{Differences across policies}
+CVPR introduced a 25-paper quota and reviewing obligations in 2025.\cite{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\cite{7,8,9} The 2025 relative gap was $-16.5$\% (Fig.~1b). Omitting one peer at a time gave estimates from $-18.2$ to $-13.2$\%. The interval for the full comparison includes zero.
+
+IJCAI introduced a conditional US\$100 fee in 2026.\cite{10} Its submission count fell by 171 after a decline of 247 in the preceding year.\cite{11} The relative estimate of $-36.9$\% also reflects strong growth at the eight comparison venues. The joint meeting with ECAI complicates attribution.
+
+We treat the 2026 limits of six papers per cycle at NDSS and IEEE S\&P as candidate events because their first enforcement dates are uncertain.\cite{12,13} NDSS counts papers entering review.\cite{14,15} The S\&P interval excludes zero under the stated model. No other security meeting qualifies as a comparator in that window. The comparison may therefore capture differences between fields. We did not adjust for multiple testing.
+
 \section{What the public record captures}
-The ICLR result depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
+The raw increase at ICLR depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
 
-Figure~2 compares the observed gaps with historical forecast errors. The source also affects the estimated jump. The organizers reported 19,525 format-compliant submissions for ICLR 2026.\cite{16} Paper Copilot reported 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using OpenAccept throughout yields a gap of 47.5\% in 2027. The two compilations share underlying public records, so agreement in direction provides a check on definitions without independent replication.
+The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{16} Paper Copilot listed 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using the latter series throughout changes the adjusted estimate from $-3.7$ to $+1.0$\%. These compilations share underlying records.
 
-\begin{figure*}[t]
-\centering\resizebox{.97\textwidth}{!}{\input{results/placebos}}
-\caption{\textbf{Earlier forecast errors provide a benchmark for apparent jumps.} Filled dots show the first affected or candidate edition. Open circles show every earlier edition with four preceding observations. The horizontal axis gives percentage deviations from the log-linear projection. The event falls within the range of earlier deviations at all venues except ICLR, where only one earlier comparison is possible. Historical windows may contain other policy changes.}
-\end{figure*}
 \section{Discussion}
-Annual totals answer a practical question for organizers. ICLR faced more than twice as many visible submissions in the first edition covered by the quota. The same observation is compatible with substantial deterrence if latent demand grew even faster. Policy adoption may itself respond to anticipated growth. In addition, the general cap and the reciprocal-review rule started together. The data cannot separate them.
+The ICLR estimate changes sign when the relative linear trend is omitted or when the pre-period is shortened. In a four-year window a few unusually fast-growing editions can determine the projection. The appendix compares these choices and reproduces the original estimates without fixed effects. Neither approach isolates the two ICLR rules from each other. Anticipated submission growth may itself influence policy adoption.
 
 The two rules may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\cite{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
 
 A direct test would require anonymized author--paper links, registration order, eligibility at the deadline and a record of manuscripts submitted elsewhere. Applying the policy to earlier submission lists would quantify how many distinct manuscripts exceed a cap under fixed behaviour. A separate longitudinal analysis could then test whether previously exposed authors reduce submissions, change teams or move to other venues. The distinction is crucial for estimating system-wide demand.
 
 \section{Methods}
-\textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. OpenAccept supplied 155 panel entries. Ten came from CVPR, NeurIPS and NDSS reports. We retrieved the source tables again and matched all 155 year--count pairs and all six Paper Copilot totals. For the ten organizer entries we checked the numbers in the source text. This weaker check does not validate the denominator. Table~1 uses a common endpoint diagnostic. For each venue we regress log counts on the year of each of the four observations preceding the last available edition. We preserve biennial and irregular spacing. Table~2 instead anchors the fit to a policy date. For example, the CVPR endpoint fit includes 2025, whereas the policy fit excludes it. We selected ICLR as the focal event, CVPR for two post-policy editions, IJCAI for a fee change and NDSS and IEEE S\&P as exploratory comparisons. Selection was retrospective. No pooled estimate was computed. Conference totals can include repeat submissions or distinct review stages. We did not sum them across venues. The policy inventory records documented rules even when adoption dates or subsequent outcomes are unavailable.
+\textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. OpenAccept supplied 155 panel entries. Ten came from CVPR, NeurIPS and NDSS reports. We retrieved the source tables again and matched all 155 year--count pairs and all six Paper Copilot totals. For the ten organizer entries we checked the numbers in the source text. This weaker check does not validate the denominator.
 
-\subsection{Estimation and reproducibility}
-The design matrix $X$ in equation~\eqref{eq:rd} has columns $1,x_t,D_t$. For $n$ observations and $p$ fitted coefficients, we compute the conventional standard error and 95\% interval on the log scale,
+\textbf{Panel selection.} We use one observation per conference and edition. For each focal event we retain other venues with complete annual data from $c-4$ to $c$. We exclude venues at or beyond one of the other four focal or candidate cutoffs. We never use one ICLR series as a peer for the other. This yields 13 peers in 2025, eight in 2026 and one in 2027. Other policy changes may still affect peers. Edition years can group different calendar deadlines. We selected the events retrospectively and do not pool them into a single policy effect.
+
+\subsection{Estimation and uncertainty}
+We fit equation~\eqref{eq:fe} by equal-weight least squares with explicit venue and year indicators. We verify agreement with equation~\eqref{eq:ratio} to $10^{-10}$ in log units. We estimate uncertainty from the annual contrast, avoiding the assumption that all venue--years constitute independent policy replications. For $X$ with columns $1,x_t,D_t$ and residuals $\hat u_t$ from equation~\eqref{eq:ratio},
 \begin{equation}\label{eq:interval}
 \begin{aligned}
-s^2&=\sum_t\hat\varepsilon_t^2/(n-p),\\
+s^2&=\sum_t\hat u_t^2/(5-3),\\
 s_\tau&=s\sqrt{[(X^\top X)^{-1}]_{33}},\\
-[L,U]&=\hat\tau\pm t_{0.975,n-p}\,s_\tau.
+[L,U]&=\hat\tau\pm t_{0.975,2}\,s_\tau .
 \end{aligned}
 \end{equation}
-We transform each endpoint using $z\mapsto100(e^z-1)$. The main model has $n=5$, $p=3$ and two residual degrees of freedom. We append the curvature or slope interaction term as a fourth column in separate specifications. For CVPR the slope interaction requires the second post-policy observation ($x_t=1$). For ICLR the entire interaction column would be zero.
-
-We varied the number of earlier editions from three to five and fitted quadratic trends with four or five earlier editions. We repeated the linear fit at every feasible earlier cutoff using only pre-event observations. Overlapping windows make these diagnostics dependent. No observed edition lies between $x=-1$ and $0$. The sparse, discrete running variable prevents a credible local continuity test or robust estimation of serial correlation. Intervals describe sampling uncertainty under the chosen error model. They omit model selection, measurement error and simultaneous policy changes. We make no multiplicity-adjusted or causal claims.\par \textbf{Outcome construction.} We transcribed the Total column of the Paper Copilot legacy series and retained the same source for all editions. For the status check we subtracted the desk-rejection column and then the withdrawal column from the listed total. This calculation assumes disjoint status categories at the snapshot. Reclassification after decisions can change these counts. Missing years were never interpolated.
+We transform each limit by $100(e^z-1)$. These intervals assume independent Gaussian contrast errors with constant variance and a correctly specified trend. Five time points provide little evidence for these assumptions. Intervals are neither cluster-robust nor adjusted for policy selection or measurement error. With one post-policy year we cannot estimate a change in slope or distinguish a jump from an event-specific shock.
 
 \section*{Data and code availability} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates estimates, figures and tables offline. Live database reconstruction and author-level records are outside this release.
 
 \setlength{\bibsep}{2pt}\begin{thebibliography}{99}
 \bibitem{neur}\href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{NeurIPS. Reflections on the 2026 main track review process (2026).}
 \bibitem{icml}\href{https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas}{ICML. Reciprocal reviewing and submission quotas (2027).}
+\bibitem{aaai26}\href{https://aaai.org/conference/aaai/aaai-26/submission-instructions/}{AAAI. Submission instructions (2026).}
+\bibitem{aaai27}\href{https://aaai.org/conference/aaai/aaai-27/submission-instructions/}{AAAI. Submission instructions (2027).}
 \bibitem{aaai}\href{https://aaai.org/aaai-letter-to-the-ai-community/}{AAAI. Letter to the AI community (2026).}
 \bibitem{arr}\href{https://aclrollingreview.org/sustainable-reviewing-2026}{ACL Rolling Review. Sustainable reviewing policy (2026).}
 \bibitem{kdd}\href{https://kdd2027.kdd.org/research-track-call-for-papers/}{KDD. Research track call for papers (2027).}
@@ -161,6 +152,60 @@ We varied the number of earlier editions from three to five and fitted quadratic
 
 \clearpage
 \onecolumn
+\section*{Appendix A | Sensitivity analysis without fixed effects}
+We use the same four earlier editions and the same cutoff as in Table~2. For each venue in each balanced panel we separately fit
+\begin{equation}\label{eq:standalone}
+\ln N_t=a+b(t-c)+dD_t+e_t,\qquad J_{\rm own}=100(e^{\hat d}-1).
+\end{equation}
+These regressions have a single intercept and time trend, with no panel fixed effects or contemporaneous adjustment. Table~A1 reports the focal venues. The file \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/unadjusted.csv}{unadjusted.csv} includes the peer regressions on exactly the same venue--years. The three- and five-year windows vary the sample deliberately.
+
+\medskip
+\textbf{Table A1. Deviations from each conference's own trend (\%).}
+
+\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Venue & Cutoff & 3 prior & 4 prior & 5 prior & 95\% interval (4 prior)\\\midrule
+\input{results/table}
+\bottomrule
+\end{tabular*}
+
+\medskip
+The ICLR fit is $\widehat{\ln N_t}=\LogBase+\LogSlope\,x_t+\LogJump\,D_t$. The projection of \Forecast{} submissions yields a gap of \Step{}. The corresponding AAAI gap was $+46.1$\%. In logs the fixed-effects estimate subtracts the average peer forecast error from the focal forecast error,
+\begin{equation}
+\hat\tau=\hat d_f-\frac{1}{m}\sum_{i\in C}\hat d_i.
+\end{equation}
+For ICLR the calculation is $0.34086-0.37886=-0.03800$. Subtracting percentage gaps directly would give a different answer. A quadratic trend in the ICLR-only regression reduces the gap to \Bend{}.
+
+\medskip
+{\centering\resizebox{.92\textwidth}{!}{\input{results/trends}}\par}
+\noindent\textbf{Fig. A1 | Unadjusted submissions.} Dots show counts in thousands on a log scale. Solid lines fit four earlier editions. Dashed lines extrapolate the linear (teal) and quadratic (orange) log trends. The second CVPR post-policy point is shown for context only.
+
+\clearpage
+\section*{Appendix B | Fixed-effects sensitivity and placebo checks}
+\textbf{Table B1. Adjusted gaps under alternative specifications (\%).}
+
+{\small\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Venue & Main & 3 prior & Curved & No trend & Placebo & Omit one peer\\\midrule
+\input{results/checks}
+\bottomrule
+\end{tabular*}}
+
+\medskip
+All columns retain conference and year effects. The short window uses three earlier years and the same peers. The curved model adds $F_i x_t^2$ to equation~\eqref{eq:fe}, leaving one residual degree of freedom in the contrast regression. The no-trend model removes $F_ix_t$. Its baseline is the average pre-event log ratio. The placebo shifts the cutoff back one year and uses the preceding three years. The final column reports the range across leave-one-peer-out fits. Removing AAAI leaves no comparison for ICLR.
+
+\medskip
+\textbf{Comparison sets.} CVPR uses AAAI, ACL, CCS, EMNLP, ICML, IJCAI, KDD, ACM MM, NDSS, NeurIPS, IEEE S\&P, USENIX Security and WWW. The three 2026 models use AAAI, ACL, EMNLP, ICLR, ICML, ACM MM, NeurIPS and WWW. The 2027 comparison uses AAAI alone. The ICLR secondary series is a replacement rather than an additional conference.
+
+\medskip
+\textbf{Earlier variation without fixed effects.} For each conference we also shifted the single-venue cutoff to every feasible earlier edition. At ICLR only one earlier four-year comparison is possible. Its gap is $+16.2$\%. The overlapping windows are dependent, so the historical values provide a descriptive reference rather than a randomization distribution.
+
+\medskip
+{\centering\resizebox{.94\textwidth}{!}{\input{results/placebos}}\par}
+\noindent\textbf{Fig. B1 | Historical gaps without fixed effects.} Filled dots are the focal estimates in Table~A1 with four earlier years. Open circles show estimates using four earlier years at each feasible placebo date. These are distinct from the relative placebos in Table~B1.
+
+\medskip
+\textbf{Interpretation.} Directional instability is most pronounced at ICLR. With two conferences and one post-policy edition, the 2027 estimate depends entirely on AAAI and on how we project their relative growth. The other panels have more peers but still only one focal venue per event.
+
+\clearpage
 \section*{Extended Data | Submission policies and source records}
 \noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.
 

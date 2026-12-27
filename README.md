@@ -6,11 +6,17 @@
 
 [Browse all 18 conferences with links to the original tables and policies](results/sources.md) · [Download comparison CSV](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/results/coverage.csv) · [Download 165-row panel](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/data/counts.csv) · [ICLR main series](data/iclr.csv) · [Source audit](data/source_audit.csv)
 
-**Table 1** compares all 18 conferences. The last two available editions show increases at 17 venues. Twelve latest counts exceed a projection fitted to the four preceding observations. **Table 2** uses policy dates for five selected venues. The distinction matters for ICML, where the panel ends before the 2027 quota. **Extended Data Table 1** links each venue to its own policy and source tables.
+**Main result.** ICLR submissions grew 115.8% from 2026 to 2027. After conference and edition-year fixed effects and a focal linear trend, the estimated relative discontinuity is −3.7% (model-based 95% interval −59.1% to +126.7%). Only AAAI also has 2027 data. The estimate changes sign with the trend or source. These are descriptive comparisons, not identified causal effects.
 
-ICLR listed 42,762 public submissions in its 2027 edition, up 115.8% from 19,814 in 2026 in the same Paper Copilot snapshot. A four-edition log-linear model puts the first capped edition 40.6% above trend. Allowing prior growth to accelerate reduces that gap to 17.9%. A single post-policy observation cannot establish how many submissions the quota deterred.
+**Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Extended Data Table 1** links policies and statistics.
 
-This is an independent working paper. The study is retrospective. The snapshot date is 27 December 2026. Conference labels refer to editions, which can precede or follow a submission deadline in calendar time.
+## Fixed-effects replication
+
+* [Model estimates](results/fixed_effects.csv) · [Exact panel rows](results/panel_rows.csv) · [Same-sample single-venue fits](results/unadjusted.csv) · [Implementation](fixed_effects.py)
+* Each event uses the four preceding editions and first policy edition. Peers have complete annual counts and no focal or candidate event in events.csv at or before the cutoff. A conference may have other policies. The alternative ICLR series substitutes for the primary one and never serves as its peer. Repeated venue-years across event panels are not independent observations.
+* The design contains venue and edition-year indicators, a focal-specific linear trend and a focal-by-post indicator. On each balanced panel the last coefficient equals the jump in the focal log count minus the mean jump across peers. We check the dummy-variable regression against the annual log-ratio fit to 1e-10. Model-based intervals use five annual contrasts and two residual degrees of freedom. They are not cluster robust. The no-relative-trend diagnostic reports point estimates only.
+* The main results use 13 peers for CVPR, eight each for the 2026 events and one for ICLR. Both ICLR series use AAAI alone. An unadjusted gap of +40.6% at ICLR and +46.1% at AAAI gives an adjusted ratio gap of −3.7% after subtracting log gaps. The interval and direction are sensitive to assumptions.
+* There are 67 adjusted estimates including diagnostic variants, 225 event-panel rows and 45 unadjusted fits including repeated peers and the alternative series. The original 114 single-venue specifications remain in [estimates.csv](results/estimates.csv). The unadjusted sensitivity regressions are fitted separately by venue and contain only an intercept, time and post indicator.
 
 ## Reproduce offline
 
@@ -62,11 +68,11 @@ The six ICLR observations overlap existing editions. The panel ICLR series is re
 ## From inputs to the paper
 
 1. **reproduce.py** checks hashes and unique positive counts, produces [171 series-year observations](results/annual.csv), and estimates 114 specifications including historical placebo fits. Growth is absent across gaps. The event models require consecutive annual observations. The separate [18-venue comparison](results/coverage.csv) uses actual calendar spacing for biennial and irregular editions. Its rolling forecasts can include post-policy years, unlike the event baselines.
-2. **figures.py** writes [Fig. 1](results/trends.tex), [Fig. 2](results/placebos.tex), [Table 1](results/table.tex) and [headline values](results/numbers.tex) from the unrounded estimates. The [status check](results/status.csv) subtracts reported labels. Its remainder does not measure external review.
+2. **fixed_effects.py** writes [Fig. 1](results/relative.tex), [Table 2](results/twfe.tex) and [Table B1](results/checks.tex). **figures.py** writes [Fig. A1](results/trends.tex), [Fig. B1](results/placebos.tex), [Table A1](results/table.tex) and [unadjusted values](results/numbers.tex) from the unrounded estimates. The [status check](results/status.csv) subtracts reported labels. Its remainder does not measure external review.
 3. **test_replication.py** checks the published estimates, a known synthetic step, singular designs, historical windows and agreement with a separate pre-period linear regression. CI checks committed values before regeneration and compares the rendered TeX inputs.
 4. **coverage_panel.py** generates Table 1, the policy appendix and the linked source index. **assemble.py** expands all inputs into paper/main.tex, which incorporates the generated inputs. The prose interprets a fixed snapshot. Any data revision requires updating hashes, reviewing the prose and updating regression tests.
 
-## Reading the model output
+## Reading the single-venue sensitivity output
 
 The response is log submissions. Time is edition minus cutoff, D indicates time at or after zero. Columns alpha, slope and tau multiply the intercept, time and D. The extra column is zero, time squared or time times D for linear, quadratic or split models respectively. Pre and post count observations on each side. Baseline is exp(alpha). Gap_pct is 100 times exp(tau) minus 100. SE is the conventional standard error of tau, df is residual degrees of freedom, and lower95 and upper95 transform the two-sided Student interval into percentages. The critical values in the script cover df 1–4 only.
 

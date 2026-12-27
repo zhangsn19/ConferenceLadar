@@ -122,3 +122,60 @@ class CoverageTests(unittest.TestCase):
         pc += '<td>7422 (17%)</td><td>-</td><td>2204</td></tr>'
         self.assertEqual(extract(pc,'Paper Copilot'),
                          {(2027,'total'):42762,(2027,'withdrawn'):7422,(2027,'desk_rejected'):2204})
+
+
+class FixedEffectsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from fixed_effects import estimate
+        cls.data = load()
+        cls.fits, cls.sample, cls.unadjusted = estimate(cls.data)
+        cls.main = [r for r in cls.fits if r['design']=='main']
+
+    def test_balanced_samples(self):
+        self.assertEqual([r['n_peers'] for r in self.main], [1,13,8,8,8,1])
+        self.assertEqual(len(self.sample),225)
+        for r in self.main:
+            panel = [z for z in self.sample if z['event']==r['event']]
+            self.assertEqual(len(panel),r['n'])
+            self.assertEqual(sum(z['focal']*z['post'] for z in panel),1)
+            self.assertEqual(set(z['venue'] for z in panel),
+                             set(r['peers'].split('|')) | {r['event']})
+            self.assertFalse({'ICLR','ICLR_OA'} <= {z['venue'] for z in panel})
+
+    def test_same_sample_decomposition(self):
+        for r in self.main:
+            own = {z['venue']:z['tau'] for z in self.unadjusted if z['event']==r['event']}
+            focal = own.pop(r['event'])
+            self.assertAlmostEqual(r['tau'],focal-statistics.mean(own.values()),places=10)
+        self.assertAlmostEqual(self.main[0]['pct'],-3.72832435,places=6)
+        self.assertEqual(self.main[0]['peers'],'AAAI')
+
+    def test_absorbs_common_shocks_and_venue_levels(self):
+        from fixed_effects import ols_twfe
+        for r in self.main:
+            c,v,peers = r['cutoff'],r['event'],r['peers'].split('|')
+            changes = [1.2,.7,1.5,.9,2.4]
+            alt = {w:{t: self.data[w][t]*changes[t-c+4]*(j+1)
+                      for t in range(c-4,c+1)} for j,w in enumerate([v]+peers)}
+            self.assertAlmostEqual(ols_twfe(alt,v,peers,c),r['tau'],places=10)
+            alt[v][c] *= 1.1
+            self.assertAlmostEqual(ols_twfe(alt,v,peers,c),r['tau']+math.log(1.1),places=10)
+
+    def test_rejects_no_peer(self):
+        from fixed_effects import ols_twfe
+        with self.assertRaises(ValueError):
+            ols_twfe(self.data,'ICLR',[],2027)
+
+    def test_saved_estimates(self):
+        for filename, generated in [('fixed_effects',self.fits),('panel_rows',self.sample),
+                                    ('unadjusted',self.unadjusted)]:
+            with (OUT/(filename+'.csv')).open() as f:
+                frozen = list(csv.DictReader(f))
+            self.assertEqual(len(frozen),len(generated))
+            for a,b in zip(frozen,generated):
+                for k,v in b.items():
+                    if isinstance(v,str):
+                        self.assertEqual(a[k],v)
+                    else:
+                        self.assertAlmostEqual(float(a[k]),v,delta=1e-6)

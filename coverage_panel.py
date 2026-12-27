@@ -30,7 +30,7 @@ def render_panel(data):
                           forecast=forecast,gap_pct=gap,previous_url=sources[v,i],
                           latest_url=sources[v,j],policy_edition=r['edition'],policy=r['rule'],policy_url=policy))
         name = {'S&P':r'S\&P','USENIX':'USENIX Sec.','MM':'ACM MM'}.get(v,v)
-        row = [name,f'{i}',f'{d[i]:,}',f'{j}',f'{d[j]:,}',f'${change:+.1f}$',f'${gap:+.1f}$']
+        row = [name,f'{i}',f'{d[i]:,}',f'{j}',f'{d[j]:,}',f'${change:+.1f}$']
         table.append(' & '.join(row)+r' \\')
         links.append(f"|{v}|[{i} · {d[i]:,}]({sources[v,i]})|[{j} · {d[j]:,}]({sources[v,j]})|{change:+.1f}%|{gap:+.1f}%|[{r['edition']}]({policy})|{r['rule']}|")
     save('coverage.csv',panel)
