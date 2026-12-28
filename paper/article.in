@@ -119,6 +119,8 @@ The raw increase at ICLR depends little on whether we retain submissions labelle
 
 The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{16} Paper Copilot listed 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using the latter series throughout changes the adjusted estimate from $-3.7$ to $+1.0$\%. These compilations share underlying records.
 
+Among the 10,777 ICLR author profiles observed in both 2024 and 2026, the number of distinct coauthor pairs rose by 19.7\%. Only one-third of the 2024 pairs collaborated again at ICLR in 2026 (Appendix F). The 2027 author list was unavailable, so these changes predate the quota.
+
 \section{Discussion}
 The ICLR estimate changes sign when the relative linear trend is omitted or when the pre-period is shortened. In a four-year window a few unusually fast-growing editions can determine the projection. The appendix compares these choices and reproduces the original estimates without fixed effects. Neither approach isolates the two ICLR rules from each other. Anticipated submission growth may itself influence policy adoption.
 
@@ -312,6 +314,52 @@ The balanced series excludes ICCV, ECCV, NAACL, CCS, USENIX Security and KDD bec
 \medskip
 \noindent\textbf{Interpretation.} The 90-day specification was selected after comparing windows. It estimates 24 independent coefficients from 34 rows. Tool indicators can coincide with year or policy indicators, and the retained basis need not yield separately interpretable tool coefficients. The 90-day fit is descriptive. Table~2 remains the event-specific analysis with its own peers and shorter windows.
 
+\clearpage
+\section*{Appendix F | Who collaborated again?}
+We use the \href{https://github.com/papercopilot/paperlists/tree/c9e8ea38d659b1bac5afd31e1c21d8054ec6d4f9}{Paper Copilot paper lists} and keep one record per main-track paper ID (last occurrence). For ICLR we include withdrawals and desk rejections alongside reviewed papers. For the comparison across meetings we restrict all three to accepted papers. We retain complete lists of distinct OpenReview profile identifiers. Each paper links every pair of its authors once. A single-author paper contributes a node. Repeated pairs count once per edition.
+
+\medskip
+\noindent\textbf{Annual ICLR submission graphs.} The largest component is the share of profiles connected by any chain of coauthorship. Mean degree counts distinct collaborators per profile. Coverage refers to usable records divided by deduplicated papers in the snapshot.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Year & Coverage & Profiles & Degree & Largest\\
+\midrule
+2022 & 2,905/3,422 & 8,719 & 5.48 & 53.9\%\\
+2023 & 4,333/4,955 & 12,927 & 5.69 & 58.8\%\\
+2024 & 7,186/7,404 & 22,579 & 6.84 & 65.9\%\\
+2026 & 19,813/19,814 & 64,649 & 10.03 & 77.7\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 2024 snapshot contains 100 more unique records than the annual series used in the regressions. We keep the sources separate. Profile coverage improved over time. The 2025 file contains names only. Matching normalized names instead gives largest-component shares of 74.8, 80.8 and 85.0\% in 2024--26. Homonyms can link unrelated groups. All 42,762 records for 2027 lack author names and identifiers in this snapshot.
+
+\medskip
+\noindent\textbf{A fixed set of authors.} For years $s,t$ let $S=V_s\cap V_t$ be the profiles present in both years. Let $F_j$ be the edges in year $j$ with both endpoints in $S$. We measure persistence by
+\[
+P_{st}=\frac{|F_s\cap F_t|}{|F_s|}.
+\]
+An edge can disappear even when both authors return. A newly observed pair may have collaborated earlier or elsewhere. The table compares 2024 with 2026.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sample & $|S|$ & $|F_s|$ & $|F_t|$ & $P_{st}$\\
+\midrule
+ICLR submissions & 10,777 & 28,376 & 33,954 & 33.4\%\\
+\midrule
+\multicolumn{5}{@{}l}{Accepted papers only}\\
+ICLR & 3,341 & 6,960 & 7,161 & 33.4\%\\
+ICML & 3,269 & 6,411 & 4,763 & 31.8\%\\
+NeurIPS & 5,008 & 8,170 & 7,248 & 36.7\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the ICLR submission graph, 9,484 pairs appeared in both years. Among the 33,954 later pairs, 24,470 (72.1\%) were absent in 2024. Persistence was 38.4\% in 2022--24. The two comparisons involve different cohorts and different profile coverage.
+
+\medskip
+\noindent\textbf{Equal paper counts within team sizes.} For each team size we sample without replacement the smaller of the two annual paper counts in that stratum. Across 50 draws of 7,186 papers per year, the median change in the largest ICLR submission component was $-18.1$ percentage points (range $-20.6$ to $-15.2$). Sampling a smaller fraction of a growing graph removes paths. This comparison describes equal-sized collections of papers and cannot identify fragmentation in the full population. The ranges describe resampling variation only. No post-quota graph is observed.
 \clearpage
 \section*{Extended Data | Submission policies and source records}
 \noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.
