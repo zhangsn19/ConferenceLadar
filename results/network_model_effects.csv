@@ -1,0 +1,6 @@
+model,reference,partial_r2,cv_rmse_change_pct,vs_base_cv_pct
+policies,base,0.36013,2.6545,2.6545
+tools0,policies,0.20192,32.86169,36.38849
+tools30,policies,0.18993,28.54526,31.95748
+tools90,policies,0.67046,-24.04327,-22.027
+tools180,policies,0.14704,47.63493,51.55389

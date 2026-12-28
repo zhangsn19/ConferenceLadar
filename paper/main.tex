@@ -198,7 +198,7 @@ The raw increase at ICLR depends little on whether we retain submissions labelle
 
 The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{16} Paper Copilot listed 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using the latter series throughout changes the adjusted estimate from $-3.7$ to $+1.0$\%. These compilations share underlying records.
 
-Among the 10,777 ICLR author profiles observed in both 2024 and 2026, the number of distinct coauthor pairs rose by 19.7\%. Only one-third of the 2024 pairs collaborated again at ICLR in 2026 (Appendix F). The 2027 author list was unavailable, so these changes predate the quota.
+Among the 10,777 ICLR author profiles observed in both 2024 and 2026, the number of distinct coauthor pairs rose by 19.7\%. Only one-third of the 2024 pairs collaborated again at ICLR in 2026 (Appendix F). Collaborators outside the returning group accounted for 88.2\% of the net increase in mean degree among returners (Appendix G). The 2027 author list was unavailable, so these changes predate the quota.
 
 \section{Discussion}
 The ICLR estimate changes sign when the relative linear trend is omitted or when the pre-period is shortened. In a four-year window a few unusually fast-growing editions can determine the projection. The appendix compares these choices and reproduces the original estimates without fixed effects. Neither approach isolates the two ICLR rules from each other. Anticipated submission growth may itself influence policy adoption.
@@ -771,6 +771,49 @@ In the ICLR submission graph, 9,484 pairs appeared in both years. Among the 33,9
 
 \medskip
 \noindent\textbf{Equal paper counts within team sizes.} For each team size we sample without replacement the smaller of the two annual paper counts in that stratum. Across 50 draws of 7,186 papers per year, the median change in the largest ICLR submission component was $-18.1$ percentage points (range $-20.6$ to $-15.2$). Sampling a smaller fraction of a growing graph removes paths. This comparison describes equal-sized collections of papers and cannot identify fragmentation in the full population. The ranges describe resampling variation only. No post-quota graph is observed.
+\clearpage
+\section*{Appendix G | Effect sizes for collaboration}
+For each profile $i$ observed in both editions, partition its set of collaborators $N_{it}$ into those also present in both editions ($S$) and those observed in just one of them. The latter may have published at other venues or in earlier years. For $t\in\{2024,2026\}$,
+\[
+k_{it}=|N_{it}\cap S|+|N_{it}\setminus S|.
+\]
+For total degree and each component separately we compute
+\[
+\Delta_i=k_{i,2026}-k_{i,2024},\qquad
+d_z=\frac{\overline{\Delta}}{\mathrm{SD}(\Delta_i)} .
+\]
+The denominator is the sample standard deviation across returning profiles. Raw mean changes add across components. Standardized changes use different denominators.
+
+\medskip
+\noindent\textbf{ICLR submission graph.} Of the mean gain of 8.78 collaborators per returning profile, 7.74 (88.2\%) came from outside the returning group. This fraction refers to the net change. It does not measure the fraction of new collaborations.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Partners & 2024 & 2026 & Mean $\Delta$ & Median $\Delta$ & $d_z$\\
+\midrule
+All & 8.25 & 17.02 & 8.78 & 3 & 0.436\\
+Within & 5.27 & 6.30 & 1.04 & 0 & 0.143\\
+Outside & 2.98 & 10.72 & 7.74 & 4 & 0.521\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside degree rose for 75.4\% of returning profiles. Within-group degree rose for 42.4\% and fell for 39.9\%. We use distinct partners irrespective of the number of shared papers.
+
+\medskip
+\noindent\textbf{Accepted papers.} Each venue has its own set of returning profiles. The first three columns report paired effects. The last column reports the change in mean team size across all eligible papers divided by the pooled within-year standard deviation.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Venue & All $d_z$ & Within $d_z$ & Outside $d_z$ & Team $d$\\
+\midrule
+ICLR & 0.381 & 0.023 & 0.469 & 0.274\\
+ICML & 0.247 & $-0.195$ & 0.416 & 0.261\\
+NeurIPS & 0.213 & $-0.122$ & 0.319 & $-0.002$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Proportions.} For proportions $p_0,p_1$ we report $h=2(\arcsin\sqrt{p_1}-\arcsin\sqrt{p_0})$. In ICLR submissions, the largest component grew by 11.77 percentage points ($h=0.263$). The share of profiles on multiple papers rose by 5.21 points ($h=0.115$). The share of pairs appearing on multiple papers in the same edition rose by 1.95 points ($h=0.064$). Across the two successive two-year windows in Appendix F, pair persistence fell by 4.95 points ($h=-0.103$). Coverage, graph size and cohort membership varied. Shared authors induce dependence across edges and papers. These descriptive contrasts precede the quota.
 \clearpage
 \section*{Extended Data | Submission policies and source records}
 \noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.

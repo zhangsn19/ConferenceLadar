@@ -1,0 +1,3 @@
+metric,early,late,delta_pp,relative_pct,h
+old_pct,42.68838,47.73019,5.04181,11.81073,0.10135
+conditional_pct,38.36964,33.42261,-4.94703,-12.89308,-0.10319
