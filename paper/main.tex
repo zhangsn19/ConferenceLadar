@@ -200,6 +200,8 @@ The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{1
 
 Among the 10,777 ICLR author profiles observed in both 2024 and 2026, the number of distinct coauthor pairs rose by 19.7\%. Only one-third of the 2024 pairs collaborated again at ICLR in 2026 (Appendix F). Collaborators outside the returning group accounted for 88.2\% of the net increase in mean degree among returners (Appendix G). The 2027 author list was unavailable, so these changes predate the quota.
 
+Pooling accepted papers across ICLR, ICML and NeurIPS reveals that 34.0\% of returning profiles switched venues entirely. Outside partners account for most of the gain in collaborators in both the three-venue and eight-venue networks. Equalizing annual paper counts within venues and team sizes reduces this standardized gain to near zero (Appendix H).
+
 \section{Discussion}
 The ICLR estimate changes sign when the relative linear trend is omitted or when the pre-period is shortened. In a four-year window a few unusually fast-growing editions can determine the projection. The appendix compares these choices and reproduces the original estimates without fixed effects. Neither approach isolates the two ICLR rules from each other. Anticipated submission growth may itself influence policy adoption.
 
@@ -814,6 +816,43 @@ NeurIPS & 0.213 & $-0.122$ & 0.319 & $-0.002$\\
 \end{tabular}
 \end{center}
 \noindent\textbf{Proportions.} For proportions $p_0,p_1$ we report $h=2(\arcsin\sqrt{p_1}-\arcsin\sqrt{p_0})$. In ICLR submissions, the largest component grew by 11.77 percentage points ($h=0.263$). The share of profiles on multiple papers rose by 5.21 points ($h=0.115$). The share of pairs appearing on multiple papers in the same edition rose by 1.95 points ($h=0.064$). Across the two successive two-year windows in Appendix F, pair persistence fell by 4.95 points ($h=-0.103$). Coverage, graph size and cohort membership varied. Shared authors induce dependence across edges and papers. These descriptive contrasts precede the quota.
+\clearpage
+\section*{Appendix H | A pooled view of collaboration}
+Of 13,437 OpenReview profiles with accepted papers in both 2024 and 2026 across ICLR, ICML and NeurIPS, 4,570 (34.0\%) shared no venue across editions. Tracking returners within each conference would miss all of them.
+
+\medskip
+\noindent\textbf{Construction.} We pool accepted paper records by edition before projecting each team to an undirected clique. For venues $c$ and editions $t$, the returning set is
+\[
+S=\left(\bigcup_c V_{c,2024}\right)\cap
+\left(\bigcup_c V_{c,2026}\right).
+\]
+We take the union of collaborators across venues for each profile in $S$. A pair counts once per year even if it published at several venues. We apply Appendix G to this union. Outside partners occur in just one of the two years. They may have collaborated before.
+
+\medskip
+\noindent\textbf{Two coverage levels.} The ID panel contains 8,647 and 19,588 papers, respectively. The broader panel adds ACL, EMNLP, IJCAI, NDSS and USENIX Security. It uses normalized names across all eight meetings (12,537 and 26,037 records, 19,339 returning names). Track selection and source links appear in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/network_pool_sources.csv}{source manifest} and repository documentation. Neither panel includes rejected papers.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Panel & Partners & 2024 & 2026 & Change & $d_z$\\
+\midrule
+3 venues & All & 9.34 & 15.47 & 6.13 & 0.359\\
+ & Within & 6.02 & 6.45 & 0.42 & 0.061\\
+ & Outside & 3.32 & 9.02 & 5.71 & 0.464\\
+\midrule
+8 venues & All & 11.05 & 20.81 & 9.76 & 0.398\\
+ & Within & 7.92 & 10.75 & 2.84 & 0.244\\
+ & Outside & 3.13 & 10.05 & 6.93 & 0.473\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside partners account for 93.1\% and 70.9\% of the net gain, respectively. In the three venues on identical papers with both identifiers available, switching from profiles to names changes this share from 93.2\% to 78.6\%. Name collisions and spelling variants therefore limit comparisons across panels.
+
+\medskip
+\noindent\textbf{Equal paper counts.} We sample equal numbers of papers in each venue and team-size stratum, retaining the smaller count without replacement, and reconstruct $S$ after each draw. Over 30 draws the median outside $d_z$ falls to $-0.048$ for the three venues and $+0.062$ for eight. Sampling removes paths and changes who qualifies as a returner.
+
+\medskip
+\noindent\textbf{Fixed individual output.} Keeping the full graph and $S$, we restrict focal authors to those with the same multiset of paper sizes in both years. Among 691 qualifying profiles, mean outside degree rises by 0.63 and within degree falls by 0.64. Among 826 qualifying names, the changes are $+0.47$ and $-0.46$. These small subgroups face a changing pool of potential partners. Growth in observed contacts alone cannot establish a preference for new collaborators or a policy effect.
 \clearpage
 \section*{Extended Data | Submission policies and source records}
 \noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.
