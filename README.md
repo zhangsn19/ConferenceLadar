@@ -2,13 +2,13 @@
 
 [Read the working paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Estimates](results/estimates.csv) · [Policy inventory](data/policies.csv)
 
-**Submission growth under author quotas at artificial intelligence conferences**
+**Submission growth and changing coauthorship across AI conferences**
 
 [Browse all 18 conferences with links to the original tables and policies](results/sources.md) · [Download comparison CSV](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/results/coverage.csv) · [Download 165-row panel](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/data/counts.csv) · [ICLR main series](data/iclr.csv) · [Source audit](data/source_audit.csv)
 
 **Main result.** ICLR submissions grew 115.8% from 2026 to 2027. After conference and edition-year fixed effects and a focal linear trend, the estimated relative discontinuity is −3.7% (model-based 95% interval −59.1% to +126.7%). Only AAAI also has 2027 data. The estimate changes sign with the trend or source. These are descriptive comparisons, not identified causal effects.
 
-**Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Appendix C** aligns technology releases and CCF classifications to submission deadlines. **Extended Data Table 1** links policies and statistics.
+**Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Sections 3–4** pool accepted papers before linking authors across editions. **Table 3** decomposes partner gains and **Figure 2** compares them under paper sampling and fixed individual output. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Appendix C** aligns technology releases and CCF classifications to submission deadlines. **Extended Data Table 1** links policies and statistics.
 
 ## Annual change and joint event fit
 
@@ -50,7 +50,7 @@ python3 -m unittest -v
 
 ## Nature Portfolio manuscript
 
-The manuscript uses the Springer Nature **sn-jnl** class with pdflatex, iicol and sn-nature options. This is a two-column author manuscript, independent of journal editorial or production systems. It uses inline numbered references. All tables and vector figures are expanded into the [single TeX file](paper/main.tex), following the [Nature formatting guide](https://www.nature.com/nature/for-authors/formatting-guide).
+The manuscript uses the Springer Nature **sn-jnl** class with pdflatex and sn-nature options. This is a single-column author manuscript, independent of journal editorial or production systems. It uses inline numbered references. All tables and vector figures are expanded into the [single TeX file](paper/main.tex), following the [Nature formatting guide](https://www.nature.com/nature/for-authors/formatting-guide).
 
 * On Overleaf, open the [Springer Nature official template](https://www.overleaf.com/latex/templates/springer-nature-latex-template/myxmhdsbzkyd), replace the main file with paper/main.tex and compile twice with pdfLaTeX.
 * Locally, install the [publisher template](https://www.springernature.com/gp/authors/campaigns/latex-author-support) or place its sn-jnl.cls at the repository root. The external class is not redistributed. The tested class has SHA-256 afdd709e43a76c1452c8696429d428b1c35a9339de050c7ca8a9b6f32c180556. Use a full TeX Live installation including threeparttable, cuted, wrapfig, natbib and TikZ. Run **make all**. The prebuilt PDF requires none of these dependencies.

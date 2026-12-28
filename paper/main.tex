@@ -1,4 +1,4 @@
-\documentclass[pdflatex,iicol,sn-nature]{sn-jnl}
+\documentclass[pdflatex,sn-nature]{sn-jnl}
 \usepackage{graphicx,amsmath,booktabs,tikz}
 \definecolor{tealblue}{HTML}{006C75}
 \definecolor{rust}{HTML}{BD5224}
@@ -19,17 +19,30 @@
 \newcommand{\RatioSlope}{0.13763}
 \newcommand{\RatioJump}{-0.03800}
 \newcommand{\RelativeGap}{-3.7\%}
+
+\geometry{bindingoffset=0mm,text={154mm,246mm},top=25mm,centering}
+\setlength{\tabcolsep}{5pt}
 \begin{document}
-\title[Conference submission policies]{Submission growth under author quotas at artificial intelligence conferences}
-\author{\fnm{ConferenceLadar} \sur{working paper}}
-\abstract{Seventeen of 18 conferences recorded more submissions in their latest observed edition than in the preceding one. We examine whether the first edition under a quota departed from growth at contemporaneous meetings. We fit separate regressions with conference and edition-year fixed effects and a relative linear trend. At ICLR, public submissions rose by \Growth{}, yet the ratio of ICLR to AAAI submissions was 3.7\% below its projected trend. AAAI was the only available comparison in 2027. ICLR also entered the China Computer Federation (CCF) A tier in the same submission cycle, so the two changes cannot be separated. At CVPR the relative gap was 16.5\% below trend across 13 comparison venues. Both estimates have wide intervals. The direction of the ICLR estimate changes with the trend specification. The evidence does not establish how many submissions the quotas deterred.}
-\keywords{peer review, conference submissions, regression discontinuity in time}
+\raggedbottom
+\title[Submission growth and coauthorship]{Submission growth and changing coauthorship across AI conferences}
+\author{\fnm{Conference Ladder} \sur{working paper}}
+\abstract{A conference can receive more papers under an author quota even if the rule deters some submissions. Across 12 conferences with continuous coverage, median annual submission growth rose from 14.7\% in 2023 to 43.8\% in 2026. Relative to projected trends with conference and year fixed effects, submissions were 3.7\% below trend at ICLR and 16.5\% below at CVPR in the first capped edition. Both intervals include zero. To examine how much participation a single venue misses, we linked accepted papers across conferences in 2024 and 2026. Of 13,437 returning profiles at three machine learning meetings, 34.0\% had no venue in common across years. Partners observed in only one year accounted for 93.1\% of the net increase in collaborators per returning profile. The corresponding share across eight meetings using names was 70.9\%. Equalizing paper counts by venue and team size reduced the standardized changes to near zero. The networks document changes in published teams before the ICLR quota. The effect of the quota on team formation remains unresolved.}
+\keywords{conference submissions, author quotas, fixed effects, coauthorship networks}
 \maketitle
 
-Growth in submissions creates a practical problem for conference organizers. A quota can constrain prolific authors even as the number of submitting teams rises. The volume that chairs must handle and the number of papers that a policy deters are therefore distinct quantities. We examine both the observed trajectory and the assumptions needed to estimate a change in that trajectory.
+Conference chairs limit submissions per author but allocate reviewers per paper. The two counts can move in different directions. An author who can submit fewer papers may join a larger team, publish elsewhere or leave a venue altogether. A conference total cannot distinguish these possibilities.
 
-\section{Submission growth across 18 conferences}
-\begin{table*}[t]
+We examine that measurement problem at two levels. First, we compare submission growth across 18 conferences and estimate how far the first edition under each rule departed from the trajectory of comparable meetings. Second, we follow authors across venues to measure how often a single meeting loses sight of someone who continues to publish. We use accepted papers for the second comparison because consistent identities are unavailable for rejected submissions across conferences. The two analyses therefore describe different populations.
+
+\section{Submission growth accelerated across conferences}
+Seventeen of 18 conferences received more submissions in their latest observed edition than in the preceding one (Table~\ref{tab:all}). The intervals differ across venues. To measure acceleration on a common calendar, we fix the set $B$ of 12 venues with annual counts $N_{it}$ from 2022 through 2026 and calculate
+\begin{equation}\label{eq:growth}
+g_{it}=100\left(\frac{N_{it}}{N_{i,t-1}}-1\right),\qquad
+G_t=\mathop{\rm median}_{i\in B}g_{it}.
+\end{equation}
+The median rose from 14.7\% in 2023 to 25.2\%, 29.6\% and 43.8\% in successive years. Eleven of the twelve venues grew in each of the last three intervals. Nine grew faster in 2026 than in 2025 (Appendix D).
+
+\begin{table}[htbp]
 \caption{Submission volumes by conference and edition.}\label{tab:all}
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -57,8 +70,7 @@ USENIX Sec. & 2024 & 2,176 & 2025 & 2,385 & $+9.6$ \\
 \end{tabular*}
 \par\smallskip\raggedright\footnotesize
 Change compares the two latest available editions of each venue. The latest edition is not necessarily a policy change. Years denote conference editions. Source links and policy dates are indexed in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/sources.md}{data catalogue}. USENIX Sec. denotes USENIX Security. Counts refer to different review stages and are never summed.
-\end{table*}
-Keeping the same 12 venues with annual observations from 2022 through 2026, median annual growth rose from 14.7\% in 2023 to 25.2\%, 29.6\% and 43.8\% in the next three editions. Eleven venues grew in each of the last three intervals. Only ICLR and AAAI have observations for 2027, so we report them separately (Appendix D).
+\end{table}
 
 The three machine learning meetings grew at different rates (Table~\ref{tab:all}). NeurIPS main-track volume rose by 42.3\% between 2025 and 2026. The recorded ICML count rose by 97.6\% over the same period. ICLR grew by \Growth{} one edition later. ICML's 2027 eligibility rules fall beyond its observed series.\cite{neur,icml} At AAAI the compiled count rose by 77.5\%. This figure is lower than the organizers' announcement of over 50,000 submissions in 2027.\cite{aaai}
 
@@ -68,22 +80,23 @@ Among vision meetings, ICCV and ECCV grew by 39.0\% and 22.0\% between biennial 
 
 All four security meetings grew by 9.6--16.0\% in their last observed intervals. Their counts cover the entire security field. Differences in topic coverage, review cycles and counting stages limit comparisons of growth across fields.
 
-\section{Growth before and after the quota}
-A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\cite{1} Their share of all papers cannot be inferred from that percentage.
+\subsection{ICLR growth accelerated before the cap}
+The broad rise makes the timing of growth at ICLR particularly important. A cap on individual participation sets no fixed ceiling on the number of distinct manuscripts a conference receives. A growing author population can therefore offset a decline in submissions per author. This distinction matters for ICLR, where fewer than 0.2\% of authors exceeded 20 submissions in the preceding edition.\cite{1} Their share of all papers cannot be inferred from that percentage.
 
 ICLR 2027 limited each author to 20 submissions and to one submission on which no co-author qualified for reciprocal reviewing.\cite{1,2} We examined public records for six editions, including withdrawals and desk rejections.\cite{3} Annual growth had already risen from 47.4\% in 2024 to 59.8\% in 2025 and 69.8\% in 2026. In 2027 the increase reached \Growth{}, an additional \Added{} records.
 
-\section{Discontinuities relative to other conferences}
-The policy question depends on how rapidly submissions were growing elsewhere. For each event we compare the focal conference with meetings observed in the same five years (Table~2). We fit the following regression separately for each cutoff $c$.\cite{4,5}
+The increase tells chairs how many additional records they faced. Estimating how many they might have faced without a cap requires a comparison trajectory.
+
+\section{Policy estimates depend on the comparison trend}
+We estimate a discontinuity in time relative to other conferences. Each fit uses the focal meeting and peers observed over the same five editions (Table~2). With one observation at the cutoff and none later, the model estimates a first-edition deviation. It cannot estimate a change in the subsequent slope.\cite{4,5}
 \begin{equation}\label{eq:fe}
-\begin{aligned}
-\ln N_{it}={}&\alpha_i+\lambda_t+\beta F_i x_t\\
-&+\tau F_i D_t+\varepsilon_{it}.
-\end{aligned}
+\ln N_{it}=\alpha_i+\lambda_t+\beta F_i(t-c)+\tau F_i D_t+\varepsilon_{it},
+\qquad D_t=\mathbf{1}\{t\ge c\}.
 \end{equation}
+
 Here $N_{it}$ counts submissions to venue $i$ in edition year $t$, $F_i$ indicates the focal venue, $x_t=t-c$ and $D_t=1$ at and after $c$. The window runs from $c-4$ through $c$. Venue effects $\alpha_i$ absorb persistent differences in size. Year effects $\lambda_t$ absorb common movements in log counts. The interaction $F_i x_t$ allows the focal venue to grow at a different rate. Only one post-policy edition enters each fit.
 
-\begin{figure*}[t]
+\begin{figure}[htbp]
 \centering\resizebox{.95\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
 \begin{scope}[xshift=0.0cm]
 \node[anchor=west,font=\sffamily\bfseries] at (0,4.3) {a    ICLR vs AAAI};
@@ -129,7 +142,7 @@ Here $N_{it}$ counts submissions to venue $i$ in edition year $t$, $F_i$ indicat
 \end{scope}
 \end{tikzpicture}}
 \caption{\textbf{Submission ratios relative to their pre-policy trends.} Each point is the observed focal-to-peer ratio divided by its four-year fitted trend, minus one, in percent. The line at zero marks the projected trend. The final point in each panel is the fixed-effects estimate on the percentage scale. Earlier points are in-sample deviations. \textbf{a}, ICLR relative to AAAI. \textbf{b}, CVPR relative to the geometric mean across 13 peers.}
-\end{figure*}
+\end{figure}
 
 Let $R_t$ be the ratio of focal volume to the geometric mean across the $m$ comparison venues in set $C$. In a balanced panel, subtracting the peer mean in logs removes $\lambda_t$. The coefficient on $D_t$ in the resulting regression is identical to $\hat\tau$ from equation~\eqref{eq:fe}.
 \begin{equation}\label{eq:ratio}
@@ -141,17 +154,15 @@ R_t&=\frac{N_{ft}}{(\prod_{i\in C} N_{it})^{1/m}},\\
 \end{equation}
 The subscript $f$ denotes the focal venue. With only one post-policy observation, $\hat\tau=\ln R_c-\hat a$. A negative value means that the ratio fell below its projected trajectory, even if total submissions grew.
 
-\section{ICLR has only one contemporary comparison}
+\subsection{The ICLR estimate rests on one peer}
+
 Only ICLR and AAAI have 2027 observations. For these two conferences, the estimated relative trend is
 \begin{equation}\label{eq:worked}
-\begin{aligned}
-\widehat{\ln R_t}={}&\RatioBase+\RatioSlope\,x_t\\
-&\RatioJump\,D_t.
-\end{aligned}
+\widehat{\ln R_t}=\RatioBase+\RatioSlope\,(t-2027)\RatioJump\,D_t.
 \end{equation}
 The 2027 ratio was $42{,}762/42{,}024=1.018$, compared with a projected $e^{\RatioBase}=1.057$. This gives $100(e^{\RatioJump}-1)\simeq -3.7$ per cent (Fig.~1a). The model-based 95\% interval spans $-59.1$ to $+126.7$\%. AAAI also limits submissions. Its 2027 quota excludes two special tracks previously counted towards the limit.\cite{aaai26,aaai27} A change in its reporting or policy directly affects this comparison.
 
-\begin{table*}[t]
+\begin{table}[htbp]
 \caption{First-edition discontinuities with conference and edition-year fixed effects.}
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
@@ -166,24 +177,24 @@ ICLR (OA) & 2027 & 1 & 10 & $+0.010$ & $+1.0$ & $[-61.0,+161.2]$ \\
 \end{tabular*}
 \par\smallskip\raggedright\footnotesize
 Each model uses five years and a focal linear trend. Rows count venue--years within each model. Windows overlap. The final row substitutes OpenAccept (OA) for Paper Copilot at ICLR. Intervals derive from five annual log ratios with two residual degrees of freedom. NDSS and IEEE S\&P have candidate cutoffs. All models are exploratory.
-\end{table*}
+\end{table}
 
-\section{Differences across policies}
-CVPR introduced a 25-paper quota and reviewing obligations in 2025.\cite{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\cite{7,8,9} The 2025 relative gap was $-16.5$\% (Fig.~1b). Omitting one peer at a time gave estimates from $-18.2$ to $-13.2$\%. The interval for the full comparison includes zero.
+\subsection{The CVPR gap persists across peer groups}
+At ICLR a single change in AAAI reporting can move the entire comparison. CVPR provides a check on how much the estimate varies when a broader set of peers is available. CVPR introduced a 25-paper quota and reviewing obligations in 2025.\cite{6} Submissions grew from 11,532 to 13,008 and then to 16,092 in 2026.\cite{7,8,9} The 2025 relative gap was $-16.5$\% (Fig.~1b). Omitting one peer at a time gave estimates from $-18.2$ to $-13.2$\%. The interval for the full comparison includes zero.
 
-IJCAI introduced a conditional US\$100 fee in 2026.\cite{10} Its submission count fell by 171 after a decline of 247 in the preceding year.\cite{11} The relative estimate of $-36.9$\% also reflects strong growth at the eight comparison venues. The joint meeting with ECAI complicates attribution.
+The remaining policies differ in what they restrict and which papers enter the counts. IJCAI introduced a conditional US\$100 fee in 2026.\cite{10} Its submission count fell by 171 after a decline of 247 in the preceding year.\cite{11} The relative estimate of $-36.9$\% also reflects strong growth at the eight comparison venues. The joint meeting with ECAI complicates attribution.
 
 We treat the 2026 limits of six papers per cycle at NDSS and IEEE S\&P as candidate events because their first enforcement dates are uncertain.\cite{12,13} NDSS counts papers entering review.\cite{14,15} The S\&P interval excludes zero under the stated model. No other security meeting qualifies as a comparator in that window. The comparison may therefore capture differences between fields. We did not adjust for multiple testing.
 
-\section{Policy timing and competing explanations}
-The timetable of the CCF catalogue revision changes the interpretation of two estimates. The sixth catalogue listed IJCAI in tier A and omitted ICLR. The seventh placed IJCAI in B and ICLR in A. The draft appeared on 5 March 2026 and the final list on 31 March.\cite{six,draft,final} IJCAI closed full submissions on 19 January 2026, 45 days before the draft. The 2026 decline therefore preceded the public revision. The first subsequent main-track deadline is 11 January 2027, outside our observation period.\cite{ij26,ij27} We cannot rule out earlier anticipation.
+\subsection{ICLR's quota coincided with a ranking change}
+Even a stable comparison group cannot separate two changes that first affect the same edition. The timetable of the China Computer Federation (CCF) catalogue revision changes the interpretation of two estimates. The sixth catalogue listed IJCAI in tier A and omitted ICLR. The seventh placed IJCAI in B and ICLR in A. The draft appeared on 5 March 2026 and the final list on 31 March.\cite{six,draft,final} IJCAI closed full submissions on 19 January 2026, 45 days before the draft. The 2026 decline therefore preceded the public revision. The first subsequent main-track deadline is 11 January 2027, outside our observation period.\cite{ij26,ij27} We cannot rule out earlier anticipation.
 
 ICLR closed submissions on 25 September 2026 for its 2027 edition.\cite{2} The A listing and quota first apply to the same observed submission window. An indicator for ICLR after the listing is identical to $F_iD_t$ in equation~\eqref{eq:fe}. The coefficient captures a relative change coinciding with both events. A change in incentives among institutions using CCF could also divert manuscripts across venues.
 
-We aligned six software releases with full-paper deadlines in a subset of six venues (Appendix C). With a 30-day lead requirement, every tool indicator is identical across ICLR and AAAI within each edition. Year effects absorb those indicators. Requiring 90 days instead puts the two 2026 deadlines on opposite sides of the Codex cloud threshold. The resulting gap of $-30.1$\% rests on a single additional contrast. These data measure calendar availability, not adoption.
+\subsection{Only the 90-day window reduces held-out error}
+Software launches offer a different timing comparison because deadlines within an edition year can fall on opposite sides of a release. We aligned six software releases with full-paper deadlines in a subset of six venues (Appendix C). With a 30-day lead requirement, every tool indicator is identical across ICLR and AAAI within each edition. Year effects absorb those indicators. Requiring 90 days instead puts the two 2026 deadlines on opposite sides of the Codex cloud threshold. The resulting gap of $-30.1$\% rests on a single additional contrast. These data measure calendar availability, not adoption.
 
-\subsection{Joint fit across editions}
-We next fit all six deadline series together, using 34 distinct venue--years rather than repeated event panels. We retain conference and edition-year fixed effects, allow linear trends to differ across venues, and include all observed policy changes from the three focal events in Appendix C. Let $P_{it}$ contain indicators for CVPR from 2025, IJCAI from 2026 and ICLR from 2027. The last combines the quota and CCF listing. IJCAI has no post-reclassification observation. With $Z_{kit}(L)$ denoting the deadline indicators defined in Methods, we fit
+To see whether deadline differences help explain variation beyond this one pair, we fit the six series jointly on 34 distinct venue--years. We retain conference and edition-year fixed effects, allow linear trends to differ across venues, and include all observed policy changes from the three focal events in Appendix C. Let $P_{it}$ contain indicators for CVPR from 2025, IJCAI from 2026 and ICLR from 2027. The last combines the quota and CCF listing. IJCAI has no post-reclassification observation. For release date $r_k$ and full-paper deadline $d_{it}$, define availability at least $L$ days in advance by $Z_{kit}(L)=\mathbf{1}\{d_{it}-r_k\geq L\}$. The joint regression is
 \begin{equation}\label{eq:joint}
 \begin{aligned}
 \ln N_{it}={}&\alpha_i+\lambda_t+b_i(t-2024)\\
@@ -191,30 +202,129 @@ We next fit all six deadline series together, using 34 distinct venue--years rat
  +\sum_k\theta_k Z_{kit}(L)+e_{it}.
 \end{aligned}
 \end{equation}
-We omit the 2021 effect and normalize the AAAI slope to zero. All effects are fitted jointly. The 90-day window had the smallest leave-one-out log error on common support (0.117 versus 0.150 without events). The 30-day model increased this error to 0.198. These retrospective checks do not test forecasts for future years (Appendix E).
+We omit the 2021 effect and normalize the AAAI slope to zero. All effects are fitted jointly. Only the 90-day window reduced leave-one-out root mean squared error in log counts across the 25 observations comparable in all models (0.117 versus 0.150 without events). At 0, 30 and 180 days the errors were 0.205, 0.198 and 0.228, respectively. These retrospective checks do not test forecasts for future years (Appendix E).
 
-\section{What the public record captures}
+\section{Venue totals miss authors who publish elsewhere}
+Changing the count definition can change the estimated policy gap. The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{16} Paper Copilot listed 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using the latter series throughout changes the adjusted estimate from $-3.7$ to $+1.0$\%. These compilations share underlying records.
+
 The raw increase at ICLR depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
 
-The organizers reported 19,525 format-compliant ICLR submissions in 2026.\cite{16} Paper Copilot listed 19,814 public records and OpenAccept listed 18,949.\cite{3,11} Using the latter series throughout changes the adjusted estimate from $-3.7$ to $+1.0$\%. These compilations share underlying records.
+Even a consistent definition leaves a second ambiguity. A person absent from one meeting may appear at another. We first checked the ICLR submission records. Among 10,777 profiles observed in both 2024 and 2026, distinct pairs within this group rose by 19.7\%, but only 33.4\% of the earlier pairs reappeared (Appendices F and G). This comparison misses any collaboration that moved entirely to another venue.
 
-Among the 10,777 ICLR author profiles observed in both 2024 and 2026, the number of distinct coauthor pairs rose by 19.7\%. Only one-third of the 2024 pairs collaborated again at ICLR in 2026 (Appendix F). Collaborators outside the returning group accounted for 88.2\% of the net increase in mean degree among returners (Appendix G). The 2027 author list was unavailable, so these changes predate the quota.
+\subsection{One in three returning profiles changed venues entirely}
+We therefore pool accepted papers by year before matching authors. The primary network uses OpenReview profile IDs at ICLR, ICML and NeurIPS. The expanded network adds ACL, EMNLP, IJCAI, NDSS and USENIX Security and uses normalized names throughout. The two networks cover 8,647 and 12,537 records in 2024, respectively, and 19,588 and 26,037 in 2026. Matching the publication stage across meetings comes at a cost. Only teams that survived selection appear in these networks.
 
-Pooling accepted papers across ICLR, ICML and NeurIPS reveals that 34.0\% of returning profiles switched venues entirely. Outside partners account for most of the gain in collaborators in both the three-venue and eight-venue networks. Equalizing annual paper counts within venues and team sizes reduces this standardized gain to near zero (Appendix H).
+Let $s=2024$, $t=2026$ and $V_{cu}$ be the authors at conference $c$ in year $u$. Let $C_{iu}$ be the set of conferences at which author $i$ appears. The returning set $S$ and the percentage $W$ missed by same-venue matching are
+\begin{equation}\label{eq:switch}
+S=\left(\bigcup_c V_{cs}\right)\cap\left(\bigcup_c V_{ct}\right),\qquad
+W=\frac{100}{|S|}\sum_{i\in S}\mathbf{1}\{C_{is}\cap C_{it}=\emptyset\}.
+\end{equation}
+A profile appearing only at ICLR in 2024 and only at ICML in 2026 contributes to both the numerator and denominator. This pattern of disjoint venue sets occurred for 4,570 of 13,437 profiles (34.0\%) and 7,370 of 19,339 names (38.1\%). These records identify where authors published. They cannot trace the transfer of a specific manuscript. Nor does changing venues imply changing partners. We can check whether a pair reappears anywhere by restricting the set of observed pairs $E_u$ to those whose members both returned. With $F_u=\{\{i,j\}\in E_u:i,j\in S\}$, the fraction of earlier pairs seen again is
+\begin{equation}\label{eq:persist}
+P_{st}=\frac{|F_s\cap F_t|}{|F_s|}.
+\end{equation}
+Across the three meetings, 13,663 of 40,475 eligible pairs reappeared (33.8\%). Across eight meetings the corresponding fraction was 20,909 of 76,560 (27.3\%). These rates describe old ties. They leave open where the additional partners came from.
 
-\section{Discussion}
+\section{Returning authors gained partners outside their cohort}
+To locate the growth in collaborations, we count each partner once across all meetings in a year. For author set $A_p$ on accepted paper $p$ in year $u$, let $\mathcal P_u$ collect the year's papers. Define
+\begin{equation}\label{eq:union}
+\begin{aligned}
+B_{iu}&=\bigcup_{p\in\mathcal P_u:\,i\in A_p}(A_p\setminus\{i\}),\\
+k_{iu}^{\rm in}&=|B_{iu}\cap S|,\qquad k_{iu}^{\rm out}=|B_{iu}\setminus S|,\qquad
+k_{iu}=k_{iu}^{\rm in}+k_{iu}^{\rm out}.
+\end{aligned}
+\end{equation}
+A partner outside $S$ appears in only one of the two years. The pair may have worked together earlier or at another conference.
+
+For each measure $q$ (all, within or outside), we standardize the mean paired change by the sample standard deviation of individual changes.
+\begin{equation}\label{eq:paired}
+\Delta_i^q=k_{it}^q-k_{is}^q,\quad
+\bar\Delta^q=\frac{\sum_{i\in S}\Delta_i^q}{|S|},\quad
+d_z^q=\frac{\bar\Delta^q}{\sqrt{\sum_{i\in S}(\Delta_i^q-\bar\Delta^q)^2/(|S|-1)}}.
+\end{equation}
+We divide the mean change in outside degree by the mean change in total degree to obtain the outside share of the net gain.
+\begin{equation}\label{eq:share}
+Q=100\frac{\bar\Delta^{\rm out}}{\bar\Delta^{\rm all}}
+=100\frac{\bar\Delta^{\rm out}}{\bar\Delta^{\rm in}+\bar\Delta^{\rm out}}.
+\end{equation}
+For the three venues, $Q=100(5.70507/6.12689)=93.1\%$. For the eight venues it is 70.9\% (Table~\ref{tab:pool}). The denominator is a net change, so the share can exceed 100\% if within-cohort degree falls. The standardized effects have different denominators and cannot be added.
+
+\begin{table}[htbp]
+\caption{Distinct collaborators per returning author across conferences.}\label{tab:pool}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Panel & Partners & 2024 & 2026 & Mean change & Median change & $d_z$\\
+\midrule
+Three venues, IDs & All & 9.34 & 15.47 & 6.13 & 2 & 0.359\\
+ & Within & 6.02 & 6.45 & 0.42 & 0 & 0.061\\
+ & Outside & 3.32 & 9.02 & 5.71 & 3 & 0.464\\
+\midrule
+Eight venues, names & All & 11.05 & 20.81 & 9.76 & 3 & 0.398\\
+ & Within & 7.92 & 10.75 & 2.84 & 1 & 0.244\\
+ & Outside & 3.13 & 10.05 & 6.93 & 3 & 0.473\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Within and outside refer to the returning set for each panel. Changes use unrounded values. The median is taken over individual changes. Shared papers induce dependence between authors.
+\end{table}
+
+\subsection{Equal paper counts reduce the apparent gain}
+Outside degree increased for 70.2\% of returning profiles and 72.1\% of returning names. It could arise simply because the later edition offers many more opportunities to observe coauthorship. We therefore draw equal numbers of papers from each conference and team size. If $n_{cum}$ counts papers with $m$ authors, the number drawn without replacement in each year is
+\begin{equation}\label{eq:balance}
+b_{cm}=\min\{n_{csm},n_{ctm}\},\qquad
+\widetilde d_z^{\rm out}=\mathop{\rm median}_{r=1,\ldots,30} d_{z,r}^{\rm out}.
+\end{equation}
+Each draw rebuilds the graph and the returning set. With 8,643 papers per year the three-venue effect fell from $0.464$ to $-0.048$. With 12,358 papers per year the eight-venue effect fell from $0.473$ to $0.062$. Sampling removes links and changes who qualifies as a returner. It measures the sensitivity of the comparison to coverage.
+
+\subsection{Authors with fixed output changed their mix of partners}
+To keep observed links intact, we next retain the full network and restrict only the focal authors (Fig.~\ref{fig:pool}). We require each author to have the same number of papers and the same sorted list of team sizes in both years. Among 691 profiles meeting this condition, mean outside degree rose by 0.63 and within degree fell by 0.64. Among 826 names the corresponding changes were $+0.47$ and $-0.46$. Total degree barely moved in either subgroup. This comparison covers only 4--5\% of returners and still allows the available pool of partners to grow (Appendix H).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=12.8cm,y=0.68cm,font=\small]
+\foreach \x/\lab in {-.1/-0.1,0/0,.1/0.1,.2/0.2,.3/0.3,.4/0.4,.5/0.5}{
+\draw[black!13] (\x,0.4)--(\x,4.4);
+\node[below] at (\x,0.4) {$\lab$};}
+\draw[black!65] (0,0.4)--(0,4.4);
+\node[anchor=east] at (-.12,3.8) {All records};
+\node[anchor=east] at (-.12,2.35) {Equal paper counts};
+\node[anchor=east] at (-.12,.9) {Fixed individual output};
+\foreach \x/\y/\v in {.464/4.05/0.464,-.048/2.60/-0.048,.446/1.15/0.446}{
+\fill[tealblue] (\x,\y) circle (2.7pt);
+\node[right=3pt,tealblue,font=\footnotesize] at (\x,\y) {$\v$};}
+\foreach \x/\y/\v in {.473/3.55/0.473,.062/2.10/0.062,.348/.65/0.348}{
+\node[fill=rust,inner sep=2.3pt] at (\x,\y) {};
+\node[right=3pt,rust,font=\footnotesize] at (\x,\y) {$\v$};}
+\node[tealblue] at (.03,5) {$\bullet$ Three venues (IDs)};
+\node[rust] at (.36,5) {\rule{5pt}{5pt} Eight venues (names)};
+\node at (.20,-.7) {Paired effect on outside degree ($d_z$)};
+\end{tikzpicture}
+\caption{\textbf{The size of the observed gain depends on what is held fixed.} The first row uses all returning authors. The second reports the median across 30 draws with equal paper counts by venue and team size. The third keeps every paper but restricts the focal authors to those with identical team-size lists in both years. Positive values indicate more partners outside the returning cohort in 2026.}\label{fig:pool}
+\end{figure}
+
+\newpage
+\section{Growth alone cannot establish a quota effect}
+The two network checks give different answers because they hold different quantities fixed. Equalizing paper counts changes the set of visible partners. Fixing individual output preserves that set but selects a small group of authors. Neither comparison establishes that authors became more willing to work with unfamiliar partners.
+
+The two analyses expose different limits of conference records. The submission panels show how far volumes moved relative to other meetings. The publication networks show how often a returning author disappears from a particular meeting. Neither identifies manuscripts that an author chose to withhold. The network comparison ends in 2026, before the ICLR quota. All 42,762 records for 2027 lack author identifiers in our snapshot.
+
 The ICLR estimate changes sign when the relative linear trend is omitted or when the pre-period is shortened. In a four-year window a few unusually fast-growing editions can determine the projection. The appendix compares these choices and reproduces the original estimates without fixed effects. Neither approach isolates the two ICLR rules from each other. Anticipated submission growth may itself influence policy adoption.
 
-The two rules may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\cite{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
+The ICLR cap and reviewer requirement may reach different groups. The chairs estimated that roughly one-fifth of ICLR 2026 submissions had no author on the final programme committee. Of these, roughly two-fifths involved someone appearing on multiple such papers.\cite{1} The resulting 8\% describes a potentially exposed group. Committee membership only approximates eligibility, and the first submission can remain. Removing every paper in that group would overstate the mechanical reach of this proxy.
 
 A direct test would require anonymized author--paper links, registration order, eligibility at the deadline and a record of manuscripts submitted elsewhere. Applying the policy to earlier submission lists would quantify how many distinct manuscripts exceed a cap under fixed behaviour. A separate longitudinal analysis could then test whether previously exposed authors reduce submissions, change teams or move to other venues. The distinction is crucial for estimating system-wide demand.
 
 \section{Methods}
+\subsection{The policy panels use five consecutive editions}
+
 \textbf{Sample and measurement.} We assembled 165 edition-level observations for 18 conferences from public conference reports and historical compilations. The primary ICLR series contains six additional source observations for 2022--2027, spanning years already represented in the panel. All years refer to editions. The snapshot was assembled on 27 December 2026. OpenAccept supplied 155 panel entries. Ten came from CVPR, NeurIPS and NDSS reports. We retrieved the source tables again and matched all 155 year--count pairs and all six Paper Copilot totals. For the ten organizer entries we checked the numbers in the source text. This weaker check does not validate the denominator.
 
 \textbf{Panel selection.} We use one observation per conference and edition. For each focal event we retain other venues with complete annual data from $c-4$ to $c$. We exclude venues at or beyond one of the other four focal or candidate cutoffs. We never use one ICLR series as a peer for the other. This yields 13 peers in 2025, eight in 2026 and one in 2027. Other policy changes may still affect peers. Edition years can group different calendar deadlines. We selected the events retrospectively and do not pool them into a single policy effect.
 
-\subsection{Estimation and uncertainty}
+
+\subsection{Five annual contrasts determine uncertainty}
+
 We fit equation~\eqref{eq:fe} by equal-weight least squares with explicit venue and year indicators. We verify agreement with equation~\eqref{eq:ratio} to $10^{-10}$ in log units. We estimate uncertainty from the annual contrast, avoiding the assumption that all venue--years constitute independent policy replications. For $X$ with columns $1,x_t,D_t$ and residuals $\hat u_t$ from equation~\eqref{eq:ratio},
 \begin{equation}\label{eq:interval}
 \begin{aligned}
@@ -225,14 +335,21 @@ s_\tau&=s\sqrt{[(X^\top X)^{-1}]_{33}},\\
 \end{equation}
 We transform each limit by $100(e^z-1)$. These intervals assume independent Gaussian contrast errors with constant variance and a correctly specified trend. Five time points provide little evidence for these assumptions. Intervals are neither cluster-robust nor adjusted for policy selection or measurement error. With one post-policy year we cannot estimate a change in slope or distinguish a jump from an event-specific shock.
 
-\subsection{Deadline-based sensitivity}
+
+\subsection{Deadlines determine which events can be separated}
+
 Let $d_{it}$ be the published full-paper deadline and $r_k$ the release date of tool $k$. For each lead time $L$ we extend equation~\eqref{eq:fe} by adding
 \begin{equation}\label{eq:tools}
 \sum_k\theta_k Z_{kit}(L),\quad Z_{kit}(L)=\mathbf{1}\{d_{it}-r_k\geq L\}.
 \end{equation}
-We fit each specification on the same complete deadline panel as its baseline. We remove redundant release columns before testing whether the focal jump adds rank. If it does not, we report no estimate. The leads are sensitivity choices, not estimates of the time required to write a paper. We use published dates without time-zone conversion.
+We fit each specification on the same complete deadline panel as its baseline. We remove redundant release columns before testing whether the focal jump adds rank. If it does not, we report no estimate. The lead times are alternative scenarios for the sensitivity analysis. They do not measure writing time. We use published dates without time-zone conversion.
 
-\section*{Data and code availability} The \href{https://github.com/zhangsn19/ConferenceLadar}{ConferenceLadar repository} contains frozen aggregate transcriptions, source URLs, checksums, executable analysis, tests and manuscript inputs. Running \texttt{python3 reproduce.py} regenerates estimates, figures and tables offline. Live database reconstruction and author-level records are outside this release.
+\subsection{Author matching determines which teams recur}
+We deduplicate main-track Paper Copilot records by paper ID within a venue and edition, retaining the final record. The ID panel requires complete, distinct OpenReview profile identifiers. The expanded panel uses case-folded names with normalized whitespace. It includes ACL long and short papers, the EMNLP main volume, IJCAI research tracks before the survey track, NDSS accepted papers and USENIX Security technical sessions with available author lists. We do not deduplicate manuscript text across conferences. Appendix H reports identity checks on the same papers.
+
+\section*{Data and code availability}
+The \href{https://github.com/zhangsn19/ConferenceLadar}{Conference Ladder repository} provides source links, frozen aggregate data, checksums, tests and manuscript inputs. Run \texttt{python3 reproduce.py} for submission analyses and \texttt{python3 networks.py}, \texttt{python3 effects.py} and \texttt{python3 pooled.py} for the network analyses. The latter require external records or a local cache. The release includes aggregate results only.
+
 
 \setlength{\bibsep}{2pt}\begin{thebibliography}{99}
 \bibitem{neur}\href{https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/}{NeurIPS. Reflections on the 2026 main track review process (2026).}
@@ -266,8 +383,8 @@ We fit each specification on the same complete deadline panel as its baseline. W
 \end{thebibliography}
 
 \clearpage
-\onecolumn
-\section*{Appendix A | Sensitivity analysis without fixed effects}
+
+\section*{Appendix A | Own trends give a larger ICLR estimate}
 We use the same four earlier editions and the same cutoff as in Table~2. For each venue in each balanced panel we separately fit
 \begin{equation}\label{eq:standalone}
 \ln N_t=a+b(t-c)+dD_t+e_t,\qquad J_{\rm own}=100(e^{\hat d}-1).
@@ -357,7 +474,7 @@ For ICLR the calculation is $0.34086-0.37886=-0.03800$. Subtracting percentage g
 \noindent\textbf{Fig. A1 | Unadjusted submissions.} Dots show counts in thousands on a log scale. Solid lines fit four earlier editions. Dashed lines extrapolate the linear (teal) and quadratic (orange) log trends. The second CVPR post-policy point is shown for context only.
 
 \clearpage
-\section*{Appendix B | Fixed-effects sensitivity and placebo checks}
+\section*{Appendix B | The ICLR estimate changes sign across models}
 \textbf{Table B1. Adjusted gaps under alternative specifications (\%).}
 
 {\small\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
@@ -436,7 +553,7 @@ All columns retain conference and year effects. The short window uses three earl
 \textbf{Interpretation.} Directional instability is most pronounced at ICLR. With two conferences and one post-policy edition, the 2027 estimate depends entirely on AAAI and on how we project their relative growth. The other panels have more peers but still only one focal venue per event.
 
 \clearpage
-\section*{Appendix C | Ranking changes and tool releases}
+\section*{Appendix C | Cutoff dates limit event comparisons}
 \noindent\textbf{Table C1. Calendar events used for exposure coding.} Select the date for the source. We distinguish the 2025 Codex tools from earlier models bearing the same name. A release can change access for some researchers before others.
 
 \medskip
@@ -475,7 +592,7 @@ IJCAI & 20 & $-31.7$ & $-35.3$ & $-36.9$ & $-36.9$ & $-37.3$ \\
 \noindent\textbf{What remains unresolved.} CCF exposure depends on whether the authors' institutions use the catalogue. The revision could affect paper destinations through prestige, promotion criteria or expectations. To separate such responses from quotas we would need institution-level exposure, pre-revision submission histories, actual tool use and linked transfers between venues. The fee and joint ECAI meeting remain concurrent changes at IJCAI in 2026.
 
 \clearpage
-\section*{Appendix D | Annual changes on a fixed set of venues}
+\section*{Appendix D | Growth accelerated at nine of twelve venues}
 \noindent\textbf{Table D1. Growth since the preceding edition (\%).} Each column compares adjacent calendar years for the same 12 conferences. The denominator is the previous year's published count for that venue. A negative entry marks a decline. The ICLR series uses Paper Copilot throughout.
 
 \medskip
@@ -512,7 +629,7 @@ The balanced series excludes ICCV, ECCV, NAACL, CCS, USENIX Security and KDD bec
 \noindent\textbf{Partial 2027 coverage.} ICLR rose from 19,814 to 42,762 and AAAI from 23,680 to 42,024. Those two increases cannot establish that the median across the 12 venues continued to rise. The IJCAI 2027 deadline has no observed outcome.
 
 \clearpage
-\section*{Appendix E | Observed and fitted conference volumes}
+\section*{Appendix E | The 90-day model fits past counts most closely}
 {\centering\resizebox{.98\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
 \begin{scope}[xshift=0.00cm,yshift=-0.00cm]
 \node[anchor=west,font=\sffamily\small\bfseries] at (0,2.78) {ICLR};
@@ -728,7 +845,7 @@ Add tools, 180 days & 23 & 11 & 0.051 & 0.228 & 12.4 \\
 \noindent\textbf{Interpretation.} The 90-day specification was selected after comparing windows. It estimates 24 independent coefficients from 34 rows. Tool indicators can coincide with year or policy indicators, and the retained basis need not yield separately interpretable tool coefficients. The 90-day fit is descriptive. Table~2 remains the event-specific analysis with its own peers and shorter windows.
 
 \clearpage
-\section*{Appendix F | Who collaborated again?}
+\section*{Appendix F | One-third of eligible ICLR pairs returned}
 We use the \href{https://github.com/papercopilot/paperlists/tree/c9e8ea38d659b1bac5afd31e1c21d8054ec6d4f9}{Paper Copilot paper lists} and keep one record per main-track paper ID (last occurrence). For ICLR we include withdrawals and desk rejections alongside reviewed papers. For the comparison across meetings we restrict all three to accepted papers. We retain complete lists of distinct OpenReview profile identifiers. Each paper links every pair of its authors once. A single-author paper contributes a node. Repeated pairs count once per edition.
 
 \medskip
@@ -774,7 +891,7 @@ In the ICLR submission graph, 9,484 pairs appeared in both years. Among the 33,9
 \medskip
 \noindent\textbf{Equal paper counts within team sizes.} For each team size we sample without replacement the smaller of the two annual paper counts in that stratum. Across 50 draws of 7,186 papers per year, the median change in the largest ICLR submission component was $-18.1$ percentage points (range $-20.6$ to $-15.2$). Sampling a smaller fraction of a growing graph removes paths. This comparison describes equal-sized collections of papers and cannot identify fragmentation in the full population. The ranges describe resampling variation only. No post-quota graph is observed.
 \clearpage
-\section*{Appendix G | Effect sizes for collaboration}
+\section*{Appendix G | Outside ties grew faster within venues}
 For each profile $i$ observed in both editions, partition its set of collaborators $N_{it}$ into those also present in both editions ($S$) and those observed in just one of them. The latter may have published at other venues or in earlier years. For $t\in\{2024,2026\}$,
 \[
 k_{it}=|N_{it}\cap S|+|N_{it}\setminus S|.
@@ -817,44 +934,47 @@ NeurIPS & 0.213 & $-0.122$ & 0.319 & $-0.002$\\
 \end{center}
 \noindent\textbf{Proportions.} For proportions $p_0,p_1$ we report $h=2(\arcsin\sqrt{p_1}-\arcsin\sqrt{p_0})$. In ICLR submissions, the largest component grew by 11.77 percentage points ($h=0.263$). The share of profiles on multiple papers rose by 5.21 points ($h=0.115$). The share of pairs appearing on multiple papers in the same edition rose by 1.95 points ($h=0.064$). Across the two successive two-year windows in Appendix F, pair persistence fell by 4.95 points ($h=-0.103$). Coverage, graph size and cohort membership varied. Shared authors induce dependence across edges and papers. These descriptive contrasts precede the quota.
 \clearpage
-\section*{Appendix H | A pooled view of collaboration}
-Of 13,437 OpenReview profiles with accepted papers in both 2024 and 2026 across ICLR, ICML and NeurIPS, 4,570 (34.0\%) shared no venue across editions. Tracking returners within each conference would miss all of them.
+
+\section*{Appendix H | Identity matching changes the estimated share}
+The three-venue and eight-venue samples differ in both coverage and author matching. To isolate the second difference we retained the same papers with both names and profile IDs. Names can merge distinct people and split people who publish under different spellings. The resulting counts of returning authors differ even on identical papers.
 
 \medskip
-\noindent\textbf{Construction.} We pool accepted paper records by edition before projecting each team to an undirected clique. For venues $c$ and editions $t$, the returning set is
-\[
-S=\left(\bigcup_c V_{c,2024}\right)\cap
-\left(\bigcup_c V_{c,2026}\right).
-\]
-We take the union of collaborators across venues for each profile in $S$. A pair counts once per year even if it published at several venues. We apply Appendix G to this union. Outside partners occur in just one of the two years. They may have collaborated before.
-
-\medskip
-\noindent\textbf{Two coverage levels.} The ID panel contains 8,647 and 19,588 papers, respectively. The broader panel adds ACL, EMNLP, IJCAI, NDSS and USENIX Security. It uses normalized names across all eight meetings (12,537 and 26,037 records, 19,339 returning names). Track selection and source links appear in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/network_pool_sources.csv}{source manifest} and repository documentation. Neither panel includes rejected papers.
-
+\noindent\textbf{Table H1. Matching and coverage checks.} The percentage $W$ counts returners with disjoint venue sets across years. The percentage $Q$ is the outside share of the net change in mean degree. The last column reports the paired effect on outside degree.
 \begin{center}\small
-\begin{tabular}{@{}llrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Panel & Partners & 2024 & 2026 & Change & $d_z$\\
+Venues & Identifier & Returners & $W$ (\%) & $Q$ (\%) & $d_z^{\rm out}$\\
 \midrule
-3 venues & All & 9.34 & 15.47 & 6.13 & 0.359\\
- & Within & 6.02 & 6.45 & 0.42 & 0.061\\
- & Outside & 3.32 & 9.02 & 5.71 & 0.464\\
+Three, same papers & Profile & 13,426 & 34.0 & 93.2 & 0.464\\
+Three, same papers & Name & 13,915 & 31.3 & 78.6 & 0.498\\
 \midrule
-8 venues & All & 11.05 & 20.81 & 9.76 & 0.398\\
- & Within & 7.92 & 10.75 & 2.84 & 0.244\\
- & Outside & 3.13 & 10.05 & 6.93 & 0.473\\
+Three & Profile & 13,437 & 34.0 & 93.1 & 0.464\\
+Three & Name & 14,195 & 31.3 & 78.3 & 0.486\\
+Six & Name & 18,586 & 37.5 & 71.4 & 0.479\\
+Eight & Name & 19,339 & 38.1 & 70.9 & 0.473\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The six-venue panel adds ACL, EMNLP and IJCAI to the three machine learning meetings. The eight-venue panel also includes NDSS and USENIX Security. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/network_pool_sources.csv}{record manifest} links each conference and edition to its source. The difference between the two full panels cannot be assigned entirely to venue coverage.
+
+\medskip
+\noindent\textbf{Equal-sized paper samples.} The 30 draws in equation~\eqref{eq:balance} gave ranges of $[-0.054,-0.036]$ and $[0.053,0.067]$ for outside $d_z$ in the three- and eight-venue samples. These are simulation ranges. Removing papers changes the observed network and the pool of returning authors.
+
+\medskip
+\noindent\textbf{Equal individual output.} Write $M_{iu}$ for the sorted list of team sizes on all papers by $i$ in year $u$, including repeated sizes. For $S^*=\{i\in S:M_{is}=M_{it}\}$, we evaluate equation~\eqref{eq:union} using the original $S$ and average equation~\eqref{eq:paired} over $S^*$ only. This keeps the coauthor pool intact while fixing each focal author's number of opportunities to appear alongside others.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Panel & $|S^*|$ & All $d_z$ & Within $d_z$ & Outside $d_z$\\
+\midrule
+Three venues & 691 & $-0.032$ & $-0.449$ & 0.446\\
+Eight venues & 826 & 0.035 & $-0.345$ & 0.348\\
 \bottomrule
 \end{tabular}
 \end{center}
-Outside partners account for 93.1\% and 70.9\% of the net gain, respectively. In the three venues on identical papers with both identifiers available, switching from profiles to names changes this share from 93.2\% to 78.6\%. Name collisions and spelling variants therefore limit comparisons across panels.
-
-\medskip
-\noindent\textbf{Equal paper counts.} We sample equal numbers of papers in each venue and team-size stratum, retaining the smaller count without replacement, and reconstruct $S$ after each draw. Over 30 draws the median outside $d_z$ falls to $-0.048$ for the three venues and $+0.062$ for eight. Sampling removes paths and changes who qualifies as a returner.
-
-\medskip
-\noindent\textbf{Fixed individual output.} Keeping the full graph and $S$, we restrict focal authors to those with the same multiset of paper sizes in both years. Among 691 qualifying profiles, mean outside degree rises by 0.63 and within degree falls by 0.64. Among 826 qualifying names, the changes are $+0.47$ and $-0.46$. These small subgroups face a changing pool of potential partners. Growth in observed contacts alone cannot establish a preference for new collaborators or a policy effect.
 \clearpage
-\section*{Extended Data | Submission policies and source records}
+
+\section*{Extended Data | Policy dates differ from data endpoints}
 \noindent\textbf{Extended Data Table 1.} Select a policy date to open the relevant rule. The final two columns link to the source of each count in Table~1. Dates identify a documented policy version, which may precede or follow the observations. The policy years for ICML, KDD and USENIX Security are later than the last available count.
 
 \medskip
