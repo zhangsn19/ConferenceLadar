@@ -27,6 +27,8 @@ Conference & Earlier year & Earlier count & Latest year & Latest count & Change 
 \par\smallskip\raggedright\footnotesize
 Change compares the two latest available editions of each venue. The latest edition is not necessarily a policy change. Years denote conference editions. Source links and policy dates are indexed in the \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/results/sources.md}{data catalogue}. USENIX Sec. denotes USENIX Security. Counts refer to different review stages and are never summed.
 \end{table*}
+Keeping the same 12 venues with annual observations from 2022 through 2026, median annual growth rose from 14.7\% in 2023 to 25.2\%, 29.6\% and 43.8\% in the next three editions. Eleven venues grew in each of the last three intervals. Only ICLR and AAAI have observations for 2027, so we report them separately (Appendix D).
+
 The three machine learning meetings grew at different rates (Table~\ref{tab:all}). NeurIPS main-track volume rose by 42.3\% between 2025 and 2026. The recorded ICML count rose by 97.6\% over the same period. ICLR grew by \Growth{} one edition later. ICML's 2027 eligibility rules fall beyond its observed series.\cite{neur,icml} At AAAI the compiled count rose by 77.5\%. This figure is lower than the organizers' announcement of over 50,000 submissions in 2027.\cite{aaai}
 
 The three natural language processing conferences also grew. EMNLP more than doubled, ACL rose by 45.3\% and NAACL by 30.9\%. These conference-level figures cannot identify the effect of the October 2026 ACL Rolling Review capacity rule. That policy governs review cycles shared across venues, with a maximum of two nominations per qualified contributor.\cite{arr} A valid evaluation would track submissions, lottery assignments and completed reviews in comparable cycles.
@@ -101,6 +103,17 @@ ICLR closed submissions on 25 September 2026 for its 2027 edition.\cite{2} The A
 
 We aligned six software releases with full-paper deadlines in a subset of six venues (Appendix C). With a 30-day lead requirement, every tool indicator is identical across ICLR and AAAI within each edition. Year effects absorb those indicators. Requiring 90 days instead puts the two 2026 deadlines on opposite sides of the Codex cloud threshold. The resulting gap of $-30.1$\% rests on a single additional contrast. These data measure calendar availability, not adoption.
 
+\subsection{Joint fit across editions}
+We next fit all six deadline series together, using 34 distinct venue--years rather than repeated event panels. We retain conference and edition-year fixed effects, allow linear trends to differ across venues, and include all observed policy changes from the three focal events in Appendix C. Let $P_{it}$ contain indicators for CVPR from 2025, IJCAI from 2026 and ICLR from 2027. The last combines the quota and CCF listing. IJCAI has no post-reclassification observation. With $Z_{kit}(L)$ denoting the deadline indicators defined in Methods, we fit
+\begin{equation}\label{eq:joint}
+\begin{aligned}
+\ln N_{it}={}&\alpha_i+\lambda_t+b_i(t-2024)\\
+ &+\boldsymbol{\tau}^{\top}P_{it}
+ +\sum_k\theta_k Z_{kit}(L)+e_{it}.
+\end{aligned}
+\end{equation}
+We omit the 2021 effect and normalize the AAAI slope to zero. All effects are fitted jointly. The 90-day window had the smallest leave-one-out log error on common support (0.117 versus 0.150 without events). The 30-day model increased this error to 0.198. These retrospective checks do not test forecasts for future years (Appendix E).
+
 \section{What the public record captures}
 The raw increase at ICLR depends little on whether we retain submissions labelled as desk rejections. Removing those entries from the same snapshot yields 18,906 and 40,558 records in 2026 and 2027, respectively, an increase of 114.5\%. Subtracting reported withdrawals as well leaves 13,696 and 33,136 records, an increase of \NetGrowth{}. These arithmetic remainders cannot measure review workload. A paper can be withdrawn after reviews have been written, and status labels change during the review process.
 
@@ -132,7 +145,7 @@ We transform each limit by $100(e^z-1)$. These intervals assume independent Gaus
 \subsection{Deadline-based sensitivity}
 Let $d_{it}$ be the published full-paper deadline and $r_k$ the release date of tool $k$. For each lead time $L$ we extend equation~\eqref{eq:fe} by adding
 \begin{equation}\label{eq:tools}
-\sum_k\theta_k\,\mathbf{1}\{d_{it}-r_k\geq L\}.
+\sum_k\theta_k Z_{kit}(L),\quad Z_{kit}(L)=\mathbf{1}\{d_{it}-r_k\geq L\}.
 \end{equation}
 We fit each specification on the same complete deadline panel as its baseline. We remove redundant release columns before testing whether the focal jump adds rank. If it does not, we report no estimate. The leads are sensitivity choices, not estimates of the time required to write a paper. We use published dates without time-zone conversion.
 
@@ -246,13 +259,58 @@ All columns retain conference and year effects. The short window uses three earl
 \end{tabular*}}
 
 \medskip
-\noindent\textbf{Eligibility.} The auxiliary analysis focuses on AI and machine learning comparisons with a single full-paper deadline. ICLR uses AAAI. CVPR uses ICML and NeurIPS. IJCAI uses ICLR, ICML and NeurIPS. The latter two groups are smaller than in Table~2. No dates were imputed for multi-cycle security venues. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/deadlines.csv}{calendar} includes 33 observed venue--years and the future IJCAI 2027 deadline. That deadline is excluded from regressions.
+\noindent\textbf{Eligibility.} The auxiliary analysis focuses on AI and machine learning comparisons with a single full-paper deadline. ICLR uses AAAI. CVPR uses ICML and NeurIPS. IJCAI uses ICLR, ICML and NeurIPS. The latter two groups are smaller than in Table~2. No dates were imputed for multi-cycle security venues. The \href{https://github.com/zhangsn19/ConferenceLadar/blob/main/data/deadlines.csv}{calendar} includes 34 observed venue--years and the future IJCAI 2027 deadline. That deadline is excluded from regressions.
 
 \medskip
 \noindent\textbf{Timing matters.} ChatGPT appeared 19 days after the CVPR 2023 deadline and 57 days before the ICML 2023 deadline. The 2025 NeurIPS deadline fell one calendar day before the cloud Codex announcement. In 2026 edition labels, the AAAI and ICLR deadlines were respectively 77 and 131 days after that launch. A 90-day lead thus adds a single independent indicator in their five-year comparison, leaving one residual degree of freedom in the contrast regression. With a 180-day lead the Codex app indicator exactly duplicates the ICLR event. No tool coefficient measures actual use.
 
 \medskip
 \noindent\textbf{What remains unresolved.} CCF exposure depends on whether the authors' institutions use the catalogue. The revision could affect paper destinations through prestige, promotion criteria or expectations. To separate such responses from quotas we would need institution-level exposure, pre-revision submission histories, actual tool use and linked transfers between venues. The fee and joint ECAI meeting remain concurrent changes at IJCAI in 2026.
+
+\clearpage
+\section*{Appendix D | Annual changes on a fixed set of venues}
+\noindent\textbf{Table D1. Growth since the preceding edition (\%).} Each column compares adjacent calendar years for the same 12 conferences. The denominator is the previous year's published count for that venue. A negative entry marks a decline. The ICLR series uses Paper Copilot throughout.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Conference & 2023 & 2024 & 2025 & 2026\\\midrule
+\input{results/annualgrowth}
+\bottomrule
+\end{tabular*}
+
+\medskip
+\noindent\textbf{Cross-year pattern.} The pace of growth rose even though the number of growing venues stayed at 11 from 2024 onwards. From 2025 to 2026 the growth rate increased at nine meetings and fell at three. IJCAI was the only meeting with a lower count in both 2025 and 2026. ICML accelerated from 27.8\% to 97.6\%, whereas NDSS slowed from 88.9\% to 13.0\%. These differences would be obscured by a single total.
+
+\medskip
+\noindent\textbf{Construction.} For venue $i$ and year $t$ we compute $g_{it}=100(N_{it}/N_{i,t-1}-1)$. The median weights venues equally. Geometric growth is
+\[
+100\left[\exp\left\{\frac{1}{12}\sum_{i=1}^{12}\ln(N_{it}/N_{i,t-1})\right\}-1\right].
+\]
+The balanced series excludes ICCV, ECCV, NAACL, CCS, USENIX Security and KDD because at least one edition is missing in 2022--2026. It preserves the within-conference source conventions, which can change across editions. We do not interpret a submission at another venue as an independent new manuscript.
+
+\medskip
+\noindent\textbf{Partial 2027 coverage.} ICLR rose from 19,814 to 42,762 and AAAI from 23,680 to 42,024. Those two increases cannot establish that the median across the 12 venues continued to rise. The IJCAI 2027 deadline has no observed outcome.
+
+\clearpage
+\section*{Appendix E | Observed and fitted conference volumes}
+{\centering\resizebox{.98\textwidth}{!}{\input{results/jointplot}}\par}
+\noindent\textbf{Fig. E1.} Black points and solid lines show observed counts. Orange rings and dashed lines show in-sample fitted counts for the 90-day specification of equation~\eqref{eq:joint}. Both use the same 34 records. The common log scale shows thousands of submissions. Labels 21--27 denote the 2021--2027 editions. Exact fits at high-leverage points can be mechanical.
+
+\medskip
+\noindent\textbf{Table E1. Nested comparisons and release windows.} RMSE is in natural-log units. LOO is leave-one-observation-out error. MedAPE is the median absolute held-out percentage error. Models with tools also include conference events. The last row removes only the venue-specific slopes.
+
+\medskip
+{\small\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Terms & Rank & Residual df & RMSE & LOO RMSE & MedAPE (\%)\\\midrule
+\input{results/diagnostics}
+\bottomrule
+\end{tabular*}}
+
+\medskip
+\noindent\textbf{Validation.} For each estimable held-out cell $j$ we calculate $e_j/(1-h_{jj})$, where $e_j$ is the full-model log residual and $h_{jj}$ the corresponding hat diagonal. We use the same 25 cells across all seven models. Nine cells have unit leverage in at least one fit, including both 2027 observations. In particular, neither 2027 count independently validates the fitted curve. This exercise can use later years to reconstruct earlier observations.
+
+\medskip
+\noindent\textbf{Interpretation.} The 90-day specification was selected after comparing windows. It estimates 24 independent coefficients from 34 rows. Tool indicators can coincide with year or policy indicators, and the retained basis need not yield separately interpretable tool coefficients. The 90-day fit is descriptive. Table~2 remains the event-specific analysis with its own peers and shorter windows.
 
 \clearpage
 \section*{Extended Data | Submission policies and source records}

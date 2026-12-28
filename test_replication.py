@@ -185,7 +185,8 @@ class CalendarTests(unittest.TestCase):
     def test_rank_timing(self):
         from timing import calendar
         offsets = {(r['venue'],r['edition']):r for r in calendar(load())}
-        self.assertEqual(len(offsets),34)
+        self.assertEqual(len(offsets),35)
+        self.assertEqual(offsets["CVPR",2026]["deadline"],"2025-11-13")
         self.assertEqual(offsets['IJCAI',2026]['ccf_draft'],-45)
         self.assertEqual(offsets['IJCAI',2026]['ccf_final'],-71)
         self.assertEqual(offsets['IJCAI',2027]['count'],'')
@@ -223,3 +224,35 @@ class CalendarTests(unittest.TestCase):
                 row['specific'] = row[event] if row['venue']=='ICLR' else -1
             r=design(records,'ICLR',['AAAI'],2027,0,['specific'])
             self.assertEqual(r['pct'],'')
+
+
+class JointTests(unittest.TestCase):
+    def test_fixed_composition(self):
+        from longitudinal import annual
+        d=load()
+        series=list(annual(d))
+        self.assertEqual([round(r['median'],1) for r in series],[14.7,25.2,29.6,43.8])
+        self.assertEqual(len(set(r['peers'] for r in series)),1)
+        peers=series[0]['peers'].split('|')
+        self.assertEqual(len(peers),12)
+        self.assertEqual(sum(d[v][2026]*d[v][2024]>d[v][2025]**2 for v in peers),9)
+
+    def test_joint_validation(self):
+        from longitudinal import fit, calendar
+        rows=sorted([r for r in calendar(load()) if r['count']!=''],key=lambda r:(r['venue'],r['edition']))
+        self.assertEqual(len(rows),34)
+        self.assertEqual(len({(r['venue'],r['edition']) for r in rows}),34)
+        with (OUT/'joint_metrics.csv').open() as f:
+            frozen={r['model']:r for r in csv.DictReader(f)}
+        specs={'base':fit(rows),'policies':fit(rows,True)}
+        for lag in (0,30,90,180):
+            specs['tools'+str(lag)]=fit(rows,True,lag)
+        specs['tools30_no_trends']=fit(rows,True,30,False)
+        eligible=[i for i,r in enumerate(rows) if all(s[4][i]<1-1e-8 for s in specs.values())]
+        self.assertEqual(len(eligible),25)
+        self.assertTrue(all(rows[i]['edition']<2027 for i in eligible))
+        for name,(m,b,p,e,h) in specs.items():
+            self.assertAlmostEqual(sum(h),m['rank'],places=7)
+            self.assertAlmostEqual(sum(e),0,places=7)
+            self.assertAlmostEqual(float(frozen[name]['cv_rmse']),
+                math.sqrt(statistics.mean((e[i]/(1-h[i]))**2 for i in eligible)),places=7)

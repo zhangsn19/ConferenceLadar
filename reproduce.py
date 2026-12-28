@@ -128,6 +128,8 @@ def main():
     fixed_effects.render(data)
     import timing
     timing.render(data)
+    import longitudinal
+    longitudinal.render(data)
     render(data, estimates, checks)
     print(len(annual), 'series-year rows including alternatives;', len(estimates), 'model fits')
     print(checks)

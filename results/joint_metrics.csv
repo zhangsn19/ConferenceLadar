@@ -1,0 +1,8 @@
+model,n,rank,df,rmse,adj_r2,absorbed,n_cv,cv_rmse,cv_median_ape
+base,34,17,17,0.06931427,0.97702906,,25,0.15014155,7.4305728
+policies,34,20,14,0.05544559,0.98215205,ccf_ICLR|ccf_IJCAI,25,0.15412705,7.62086909
+tools0,34,25,9,0.04953261,0.97784242,ccf_ICLR|ccf_IJCAI|codex_cloud,25,0.2047758,12.46930522
+tools30,34,24,10,0.0499033,0.97975859,ccf_ICLR|ccf_IJCAI|codex_cli|codex_cloud,25,0.19812301,11.73391344
+tools90,34,24,10,0.03182878,0.99176578,ccf_ICLR|ccf_IJCAI|gpt4|codex_cli,25,0.11706987,6.92081775
+tools180,34,23,11,0.05120726,0.98062451,ccf_ICLR|ccf_IJCAI|chatgpt|codex_cloud|codex_app,25,0.22754536,12.41370018
+tools30_no_trends,34,19,15,0.11016144,0.93424174,ccf_ICLR|ccf_IJCAI|codex_cli|codex_cloud,25,0.25090672,9.97325078

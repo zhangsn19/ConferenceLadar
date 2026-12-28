@@ -10,6 +10,16 @@
 
 **Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Appendix C** aligns technology releases and CCF classifications to submission deadlines. **Extended Data Table 1** links policies and statistics.
 
+## Annual change and joint event fit
+
+[中文简报](paper/brief.pdf) · [Yearly growth](results/yearly_growth.csv) · [Actual and fitted records](results/joint_fit.csv) · [Model comparison](results/joint_metrics.csv) · [Coefficients](results/joint_coefficients.csv)
+
+Appendix D keeps the same 12 venues throughout 2022–2026. Median annual growth rises from 14.7% to 43.8%. Only two 2027 observations are available. Appendix E jointly fits 34 observations at six venues with verified submission dates, including [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026/Dates). The joint model uses calendar-year and venue indicators, relative slopes, conference events and tool availability at the full-paper deadline. Its parameters differ from those of the event-specific panels. Exact aliases are dropped in a fixed order and recorded in the absorbed column. ICLR listing and quotas coincide. IJCAI has no count after the classification change. The joint coefficients use 2021 as the omitted year and AAAI as the reference slope.
+
+**longitudinal.py** reports log RMSE in sample and leave-one-out RMSE on the same 25 estimable cells across all seven fits. Blank leave-one-out predictions are outside this common set. With 24 parameters in the 90-day model, many entries are mechanically fitted. The best window was selected after comparison. These are reconstruction diagnostics, not prospective forecasts or causal estimates. For an optional independent numerical check, install NumPy and run **python3 verify_loo.py**. It refits each possible deletion with least squares and checks the leverage identity.
+
+The analysis also generates [a standalone Chinese HTML brief](paper/brief.html). Print at A4, no margins, background graphics enabled, headers off to generate the reading PDF.
+
 ## Fixed-effects replication
 
 * [Model estimates](results/fixed_effects.csv) · [Exact panel rows](results/panel_rows.csv) · [Same-sample single-venue fits](results/unadjusted.csv) · [Implementation](fixed_effects.py)
@@ -24,7 +34,7 @@
 
 The CCF seventh catalogue lists ICLR as A and moves IJCAI from A to B. The draft (5 March 2026) and final list (31 March 2026) give the same event coding. Both were after the IJCAI 2026 deadline. The next IJCAI deadline has no observed count. The ICLR listing and quota generate identical indicators. No separate ranking coefficient is identified.
 
-**timing.py** computes signed calendar days from each release to each full-paper deadline. Positive means the deadline came later. The [offset matrix](results/deadline_offsets.csv) includes 33 observed venue-years plus one prospective deadline. Dates follow posted calendar dates without timezone normalization. The six selected release milestones are access proxies, not measurements of usage, diffusion or productivity. No comprehensive inventory of software releases is implied.
+**timing.py** computes signed calendar days from each release to each full-paper deadline. Positive means the deadline came later. The [offset matrix](results/deadline_offsets.csv) includes 34 observed venue-years plus one prospective deadline. Dates follow posted calendar dates without timezone normalization. The six selected release milestones are access proxies, not measurements of usage, diffusion or productivity. No comprehensive inventory of software releases is implied.
 
 For each of three events we refit the baseline on a restricted sample with documented dates and add indicators for releases at least 0, 30, 90 or 180 days before each submission deadline. These auxiliary fits do not replace the larger comparison panels. The same sample is used for each row of Table C2. The independent and redundant columns identify retained and dependent nuisance indicators in input order. Changing the order can change the selected basis. Tests verify that this does not change the fitted jump. A blank jump means exact collinearity. Residual degrees of freedom in timing.csv refer to the panel design, whereas the main intervals use the annual contrast. The diagnostic models provide no causal tool-effect estimates.
 
