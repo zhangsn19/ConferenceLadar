@@ -6,7 +6,9 @@
 
 [Browse all 18 conferences with links to the original tables and policies](results/sources.md) · [Download comparison CSV](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/results/coverage.csv) · [Download 165-row panel](https://raw.githubusercontent.com/zhangsn19/ConferenceLadar/main/data/counts.csv) · [ICLR main series](data/iclr.csv) · [Source audit](data/source_audit.csv)
 
-**Main result.** ICLR submissions grew 115.8% from 2026 to 2027. After conference and edition-year fixed effects and a focal linear trend, the estimated relative discontinuity is −3.7% (model-based 95% interval −59.1% to +126.7%). Only AAAI also has 2027 data. The estimate changes sign with the trend or source. These are descriptive comparisons, not identified causal effects.
+**TLDR** ICLR and CVPR received more submissions under author caps, yet both fell below their projected trends relative to peers. Rising counts alone cannot establish whether the caps failed. Each analysis in the paper opens with a short finding before the supporting estimates.
+
+**Policy comparison.** ICLR submissions grew 115.8% from 2026 to 2027. After conference and edition-year fixed effects and a focal linear trend, the estimated relative discontinuity is −3.7% (model-based 95% interval −59.1% to +126.7%). Only AAAI also has 2027 data. The estimate changes sign with the trend or source. These are descriptive comparisons, not identified causal effects.
 
 **Table 1** reports the latest observed growth for all 18 conferences. **Table 2** gives event-specific fixed-effects estimates. **Sections 3–4** pool accepted papers before linking authors across editions. **Table 3** decomposes partner gains and **Figure 2** compares them under paper sampling and fixed individual output. **Appendix A** gives the original models without fixed effects on the same focal years. **Appendix B** varies the comparison, trend and window. **Appendix C** aligns technology releases and CCF classifications to submission deadlines. **Extended Data Table 1** links policies and statistics.
 
